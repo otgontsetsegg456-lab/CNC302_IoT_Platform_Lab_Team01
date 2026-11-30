@@ -1,0 +1,138 @@
+
+════════════════════════════════════════════════════════════════════════
+  UNS МОД — 64 өвөрмөц сэдэв
+════════════════════════════════════════════════════════════════════════
+└─ cnc302
+   └─ shutis
+      └─ mhts
+         ├─ lab
+         │  └─ pi3b-01
+         │     ├─ bridge
+         │     │  └─ state   [1 мсж,  0.00/с, 1Б дундаж, retained, QoS0]
+         │     └─ status   [1 мсж,  0.00/с, 39Б дундаж, retained, QoS0]
+         ├─ line01
+         │  ├─ dev0000
+         │  │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+         │  │  └─ telemetry   [30 мсж,  1.03/с, 139Б дундаж, QoS0]
+         │  ├─ dev0002
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0003
+         │  │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+         │  │  └─ telemetry   [30 мсж,  1.03/с, 139Б дундаж, QoS0]
+         │  ├─ dev0004
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0006
+         │  │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+         │  │  └─ telemetry   [30 мсж,  1.03/с, 139Б дундаж, QoS0]
+         │  ├─ dev0008
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0010
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0012
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0014
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0016
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0018
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0020
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0022
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0024
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0026
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0028
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0030
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0032
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0034
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0036
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0038
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0040
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0042
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0044
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0046
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  └─ dev0048
+         │     └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         ├─ line02
+         │  ├─ dev0001
+         │  │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+         │  │  └─ telemetry   [30 мсж,  1.03/с, 139Б дундаж, QoS0]
+         │  ├─ dev0003
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0004
+         │  │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+         │  │  └─ telemetry   [30 мсж,  1.03/с, 138Б дундаж, QoS0]
+         │  ├─ dev0005
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0007
+         │  │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+         │  │  └─ telemetry   [30 мсж,  1.03/с, 138Б дундаж, QoS0]
+         │  ├─ dev0009
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0011
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0013
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0015
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0017
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0019
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0021
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0023
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0025
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0027
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0029
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0031
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0033
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0035
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0037
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0039
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0041
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0043
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0045
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  ├─ dev0047
+         │  │  └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         │  └─ dev0049
+         │     └─ status   [1 мсж,  0.00/с, 17Б дундаж, retained, QoS0]
+         └─ line03
+            ├─ dev0002
+            │  ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+            │  └─ telemetry   [30 мсж,  1.03/с, 138Б дундаж, QoS0]
+            └─ dev0005
+               ├─ status   [1 мсж,  0.00/с, 16Б дундаж, retained, QoS0]
+               └─ telemetry   [31 мсж,  1.03/с, 139Б дундаж, QoS0]
+
+Нийт: 297 мессеж, 33.5 KiB, 9.9 мсж/с
+
+════════════════════════════════════════════════════════════════════════
+  НЭРШЛИЙН ШАЛГАЛТ
+════════════════════════════════════════════════════════════════════════
+✓ Бүх 64 сэдэв схемд нийцэж байна.
