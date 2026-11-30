@@ -1,0 +1,581 @@
+{
+  "captured_seconds": 30.0,
+  "topics": {
+    "cnc302/shutis/mhts/lab/pi3b-01/bridge/state": {
+      "count": 1,
+      "bytes": 1,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 1.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/lab/pi3b-01/status": {
+      "count": 1,
+      "bytes": 39,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 39.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0000/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0000/telemetry": {
+      "count": 30,
+      "bytes": 4158,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.6,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0002/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0003/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0003/telemetry": {
+      "count": 30,
+      "bytes": 4163,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.8,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0004/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0006/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0006/telemetry": {
+      "count": 30,
+      "bytes": 4161,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.7,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0008/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0010/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0012/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0014/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0016/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0018/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0020/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0022/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0024/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0026/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0028/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0030/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0032/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0034/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0036/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0038/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0040/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0042/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0044/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0046/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line01/dev0048/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0001/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0001/telemetry": {
+      "count": 30,
+      "bytes": 4159,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.6,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0003/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0004/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0004/telemetry": {
+      "count": 30,
+      "bytes": 4152,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.4,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0005/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0007/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0007/telemetry": {
+      "count": 30,
+      "bytes": 4155,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.5,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0009/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0011/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0013/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0015/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0017/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0019/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0021/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0023/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0025/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0027/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0029/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0031/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0033/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0035/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0037/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0039/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0041/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0043/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0045/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0047/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line02/dev0049/status": {
+      "count": 1,
+      "bytes": 17,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 17.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line03/dev0002/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line03/dev0002/telemetry": {
+      "count": 30,
+      "bytes": 4153,
+      "rate_msg_s": 1.034,
+      "avg_payload_bytes": 138.4,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line03/dev0005/status": {
+      "count": 1,
+      "bytes": 16,
+      "rate_msg_s": 0.0,
+      "avg_payload_bytes": 16.0,
+      "retained": true,
+      "max_qos": 0,
+      "violations": []
+    },
+    "cnc302/shutis/mhts/line03/dev0005/telemetry": {
+      "count": 31,
+      "bytes": 4296,
+      "rate_msg_s": 1.033,
+      "avg_payload_bytes": 138.6,
+      "retained": false,
+      "max_qos": 0,
+      "violations": []
+    }
+  }
+}
