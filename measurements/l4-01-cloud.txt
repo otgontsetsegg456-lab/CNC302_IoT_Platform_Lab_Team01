@@ -1,0 +1,18 @@
+────────────────────────────────────────────────────────────────────────
+ҮҮРЭГ      : cloud — зөөврийн компьютер (үүлний давхарга)
+Огноо      : 2026-11-30T15:23:52+08:00
+Хост       : DESKTOP-JJT26RI
+Цөм        : 12 ширхэг
+Санах ой   : 7940 MiB нийт, 6212 MiB боломжтой
+Swap       : 0 MiB ашиглагдсан
+Ачаалал    : 0.15 0.17 0.16
+Диск       : 1007G нийт, 952G сул
+Docker     : Docker version 29.8.2, build 7fc2dff
+Төсөл      : cnc302-cloud
+────────────────────────────────────────────────────────────────────────
+→ Бичигдлээ: measurements/stack-cloud-20261130-152352.csv
+timestamp                  role   tag     name             cpu_pct  mem_usage          mem_pct  net_io           block_io         pids
+2026-11-30T15:23:54+08:00  cloud  single  cnc302-emqx      2.60%    227.1MiB / 1GiB    22.18%   4.19MB / 3.39MB  1.14MB / 4.51MB  73
+2026-11-30T15:23:54+08:00  cloud  single  cnc302-grafana   0.23%    82.14MiB / 512MiB  16.04%   141kB / 52.6kB   362MB / 434kB    20
+2026-11-30T15:23:54+08:00  cloud  single  cnc302-registry  0.18%    73.09MiB / 384MiB  19.03%   27.6kB / 36.6kB  53.4MB / 0B      7
+2026-11-30T15:23:54+08:00  cloud  single  cnc302-influxdb  0.28%    51.47MiB / 1GiB    5.03%    17.6kB / 10.1kB  199MB / 4.1kB    53

@@ -3,7 +3,7 @@
 #
 # emqtt-bench — EMQX багийн нээлттэй эхийн MQTT хэмжилтийн хэрэгсэл (Erlang).
 #   https://github.com/emqx/emqtt-bench  (README: conn/sub/pub дэд команд, туг)
-#   Docker дүрс: emqx/emqtt-bench:0.6.3 (amd64 + arm64). Docker байхгүй бол
+#   Docker дүрс: emqx/emqtt-bench:0.6.2 (amd64 + arm64). Docker байхгүй бол
 #   releases хуудаснаас OS-д тохирох бэлэн багцыг татаж, bin/-ийг PATH-д нэмнэ.
 #   Сэдэв дэх %i нь клиент бүрийн дэс дугаар (1, 2, 3 …) болж орлоно.
 #
@@ -46,7 +46,7 @@
 
 set -euo pipefail
 
-IMAGE="${IMAGE:-emqx/emqtt-bench:0.6.3}"
+IMAGE="${IMAGE:-emqx/emqtt-bench:0.6.2}"
 TOPIC="${TOPIC:-cnc302/bench/%i/telemetry}"
 PAYLOAD_SIZE="${PAYLOAD_SIZE:-200}"
 QOS="${QOS:-1}"
