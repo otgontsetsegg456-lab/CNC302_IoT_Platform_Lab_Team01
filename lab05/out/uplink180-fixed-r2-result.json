@@ -1,0 +1,36 @@
+{
+  "run_id": "uplink180-fixed-r2",
+  "via": "edge",
+  "sent_ok": 4163,
+  "stored": 0,
+  "lost": 4163,
+  "loss_pct": 100.0,
+  "gaps": [
+    {
+      "from": 0,
+      "to": 4162,
+      "count": 4163,
+      "seconds": 419.9
+    }
+  ],
+  "bridge_down_events": 6,
+  "bridge_down_seconds": 742.7,
+  "sent_while_bridge_down": 1566,
+  "lost_while_bridge_down": 1566,
+  "loss_pct_while_bridge_down": 100.0,
+  "sent_while_bridge_up": 2597,
+  "lost_while_bridge_up": 2597,
+  "loss_pct_while_bridge_up": 100.0,
+  "cut_down_events": 4,
+  "cut_down_seconds": 480.5,
+  "sent_while_cut_down": 1785,
+  "lost_while_cut_down": 1785,
+  "loss_pct_while_cut_down": 100.0,
+  "sent_while_cut_up": 2378,
+  "lost_while_cut_up": 2378,
+  "loss_pct_while_cut_up": 100.0,
+  "disconnects": 0,
+  "reconnects": 0,
+  "publish_failed": 0,
+  "qos": 1
+}

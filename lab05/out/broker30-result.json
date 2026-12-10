@@ -1,0 +1,21 @@
+{
+  "run_id": "broker30",
+  "via": "edge",
+  "sent_ok": 1398,
+  "stored": 1398,
+  "lost": 0,
+  "loss_pct": 0.0,
+  "gaps": [],
+  "bridge_down_events": 16,
+  "bridge_down_seconds": 82628.1,
+  "sent_while_bridge_down": 0,
+  "lost_while_bridge_down": 0,
+  "loss_pct_while_bridge_down": 0.0,
+  "sent_while_bridge_up": 1398,
+  "lost_while_bridge_up": 0,
+  "loss_pct_while_bridge_up": 0.0,
+  "disconnects": 1,
+  "reconnects": 1,
+  "publish_failed": 388,
+  "qos": 1
+}
