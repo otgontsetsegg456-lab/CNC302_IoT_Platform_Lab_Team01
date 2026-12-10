@@ -1,0 +1,40 @@
+{
+  "run_id": "kill20",
+  "via": "edge",
+  "sent_ok": 1557,
+  "stored": 1357,
+  "lost": 200,
+  "loss_pct": 12.845,
+  "gaps": [
+    {
+      "from": 844,
+      "to": 1043,
+      "count": 200,
+      "seconds": 20.1
+    }
+  ],
+  "bridge_down_events": 17,
+  "bridge_down_seconds": 82727.9,
+  "sent_while_bridge_down": 639,
+  "lost_while_bridge_down": 126,
+  "loss_pct_while_bridge_down": 19.718,
+  "sent_while_bridge_up": 918,
+  "lost_while_bridge_up": 74,
+  "loss_pct_while_bridge_up": 8.061,
+  "cut_down_events": 10,
+  "cut_down_seconds": 1021.2,
+  "sent_while_cut_down": 910,
+  "lost_while_cut_down": 200,
+  "loss_pct_while_cut_down": 21.978,
+  "sent_while_cut_up": 647,
+  "lost_while_cut_up": 0,
+  "loss_pct_while_cut_up": 0.0,
+  "mttr_s": 7.9,
+  "mttr_per_cut_s": [
+    7.9
+  ],
+  "disconnects": 1,
+  "reconnects": 1,
+  "publish_failed": 228,
+  "qos": 1
+}

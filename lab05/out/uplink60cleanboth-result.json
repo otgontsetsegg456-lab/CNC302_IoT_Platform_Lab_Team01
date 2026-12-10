@@ -1,0 +1,40 @@
+{
+  "run_id": "uplink60cleanboth",
+  "via": "edge",
+  "sent_ok": 2972,
+  "stored": 2488,
+  "lost": 484,
+  "loss_pct": 16.285,
+  "gaps": [
+    {
+      "from": 680,
+      "to": 1163,
+      "count": 484,
+      "seconds": 48.7
+    }
+  ],
+  "bridge_down_events": 12,
+  "bridge_down_seconds": 82473.5,
+  "sent_while_bridge_down": 407,
+  "lost_while_bridge_down": 294,
+  "loss_pct_while_bridge_down": 72.236,
+  "sent_while_bridge_up": 2565,
+  "lost_while_bridge_up": 190,
+  "loss_pct_while_bridge_up": 7.407,
+  "cut_down_events": 8,
+  "cut_down_seconds": 780.9,
+  "sent_while_cut_down": 596,
+  "lost_while_cut_down": 484,
+  "loss_pct_while_cut_down": 81.208,
+  "sent_while_cut_up": 2376,
+  "lost_while_cut_up": 0,
+  "loss_pct_while_cut_up": 0.0,
+  "mttr_s": 0.6,
+  "mttr_per_cut_s": [
+    0.6
+  ],
+  "disconnects": 0,
+  "reconnects": 0,
+  "publish_failed": 0,
+  "qos": 1
+}
