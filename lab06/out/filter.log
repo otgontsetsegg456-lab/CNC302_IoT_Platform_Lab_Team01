@@ -1,0 +1,10 @@
+throttled=0x0
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[detector] загвар ачаалагдлаа: ../lab06/models/model_int8.tflite (оролт [1 3], int8)
+UNS суурь : cnc302/shutis/mhts/lab/pi3b-01
+үе        : 0.5 сек,  QoS 1,  ШҮҮЛТТЭЙ
+[mqtt] холбогдлоо localhost:1883  (id=edge-agent-pi3b-01-5043)
+
+илгээсэн 69, дарсан 531, дүгнэлт дундаж 0.70 мс
+filter wlan0 tx_bytes=56683
+throttled=0x0
