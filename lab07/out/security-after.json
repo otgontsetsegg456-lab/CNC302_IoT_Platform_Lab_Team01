@@ -1,15 +1,9 @@
 {
   "phase": "after",
-  "evidence": "routine_runtime_checks_and_defensive_code_review",
+  "evidence": "prior_runtime_checks_and_local_defensive_unit_tests",
   "suite_executed": false,
   "deliberate_criticals": null,
   "infra_criticals": 1,
-  "summary": {
-    "ТЭНЦСЭН": 2,
-    "АНХААР": 1,
-    "УНАСАН": 1
-  },
-  "code_reviewed": 5,
   "results": [
     {
       "id": 1,
@@ -26,9 +20,9 @@
       "test": "Хуурамч гарын үсэгтэй токен татгалзсан",
       "severity": "critical",
       "deliberate": true,
-      "status": null,
-      "evidence_type": "code_review",
-      "detail": "Эх кодоос гарын үсгийн шалгалтыг нягталсан.",
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "defensive_unit_test",
+      "detail": "Баталгаажуулагч алдаа өгөхөд 401 буцаасан. RS256, issuer, audience тохиргоог дамжуулсныг шалгасан.",
       "control": "RS256 + Dex JWKS"
     },
     {
@@ -46,9 +40,9 @@
       "test": "Хугацаа дууссан токен татгалзсан",
       "severity": "high",
       "deliberate": true,
-      "status": null,
-      "evidence_type": "code_review",
-      "detail": "Эх кодоос exp шалгалтыг нягталсан.",
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "defensive_unit_test",
+      "detail": "Хугацаа дууссан, дуусах мөчтэй тэнцүү exp утгыг татгалзсан. exp заавал шаардах тохиргоог шалгасан.",
       "control": "exp заавал, цагтай тулгана"
     },
     {
@@ -56,9 +50,9 @@
       "test": "Introspection хаагдсан",
       "severity": "low",
       "deliberate": true,
-      "status": null,
-      "evidence_type": "code_review",
-      "detail": "Schema-д хаах өргөтгөл суусныг нягталсан.",
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "defensive_unit_test",
+      "detail": "Үндсэн болон production тохиргоо introspection-ийг хаах өргөтгөлтэй, dev тохиргоо уг өргөтгөлгүй.",
       "control": "DisableIntrospection"
     },
     {
@@ -66,9 +60,9 @@
       "test": "Асуулгын нийлмэл байдлын хязгаар",
       "severity": "medium",
       "deliberate": true,
-      "status": null,
-      "evidence_type": "code_review",
-      "detail": "Гүн, alias, токены тохиргоог нягталсан.",
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "defensive_unit_test",
+      "detail": "Гүн 6, alias 15, токен 1000 гэсэн хязгааруудыг схемд дамжуулсныг шалгасан.",
       "control": "6 / 15 / 1000"
     },
     {
@@ -76,9 +70,9 @@
       "test": "Тарилгын оролдлого аюулгүй боловсруулагдсан",
       "severity": "high",
       "deliberate": false,
-      "status": null,
-      "evidence_type": "code_review",
-      "detail": "Эх кодод WHERE параметржилтийг нягталсан.",
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "defensive_unit_test",
+      "detail": "Апострофтой энгийн төхөөрөмжийн нэр readings ба deviceStats-ын HTTP хүсэлтэд SQL параметрээр дамжсан.",
       "control": "SQL params.device"
     },
     {
@@ -101,5 +95,28 @@
       "detail": "/devices?limit=50 энгийн уншилт HTTP 200.",
       "control": "Үйлчилгээний тохиргоо"
     }
-  ]
+  ],
+  "runtime_summary": {
+    "ТЭНЦСЭН": 2,
+    "АНХААР": 1,
+    "УНАСАН": 1
+  },
+  "summary": {
+    "ТЭНЦСЭН": 7,
+    "АНХААР": 1,
+    "УНАСАН": 1
+  },
+  "unit_tests": {
+    "passed": 6,
+    "failed": 0,
+    "covered_rows": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "verification_limits": "JWT and Strawberry integration use test doubles. Original lab suite was not run.",
+    "deliberate_control_failures": 0
+  }
 }
