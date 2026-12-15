@@ -1,9 +1,9 @@
 {
   "phase": "after",
-  "evidence": "defensive_runtime_checks_on_fixed_api",
+  "evidence": "defensive_runtime_checks_with_backend_authentication",
   "suite_executed": false,
   "deliberate_criticals": 0,
-  "infra_criticals": 1,
+  "infra_criticals": 0,
   "results": [
     {
       "id": 1,
@@ -80,31 +80,31 @@
       "test": "InfluxDB танилтгүй уншигдана",
       "severity": "high",
       "deliberate": false,
-      "status": "УНАСАН",
+      "status": "ТЭНЦСЭН",
       "evidence_type": "defensive_runtime",
-      "detail": "InfluxDB-ийн энгийн SQL уншилт HTTP 200.",
-      "control": "Үйлчилгээний тохиргоо"
+      "detail": "Токенгүй SQL уншилт HTTP 401. GraphQL үйлчилгээний токеноор уншилт амжилттай.",
+      "control": "InfluxDB native authentication"
     },
     {
       "id": 9,
       "test": "Бүртгэл танилтгүй уншигдана",
       "severity": "medium",
       "deliberate": false,
-      "status": "АНХААР",
+      "status": "ТЭНЦСЭН",
       "evidence_type": "defensive_runtime",
-      "detail": "Бүртгэлийн энгийн жагсаалт HTTP 200.",
-      "control": "Үйлчилгээний тохиргоо"
+      "detail": "Токенгүй жагсаалт HTTP 401. Унших токеноор бичихэд HTTP 403.",
+      "control": "Registry read/admin bearer tokens"
     }
   ],
   "runtime_summary": {
-    "ТЭНЦСЭН": 7,
-    "АНХААР": 1,
-    "УНАСАН": 1
+    "ТЭНЦСЭН": 9,
+    "АНХААР": 0,
+    "УНАСАН": 0
   },
   "summary": {
-    "ТЭНЦСЭН": 7,
-    "АНХААР": 1,
-    "УНАСАН": 1
+    "ТЭНЦСЭН": 9,
+    "АНХААР": 0,
+    "УНАСАН": 0
   },
   "unit_tests": {
     "passed": 6,
@@ -120,5 +120,16 @@
     "deliberate_control_failures": 0
   },
   "defensive_suite_executed": true,
-  "metrics_scope": "verify_fixed_service.py"
+  "metrics_scope": "verify_fixed_service.py",
+  "previous_default_profile": {
+    "summary": {
+      "ТЭНЦСЭН": 7,
+      "АНХААР": 1,
+      "УНАСАН": 1
+    },
+    "infra_criticals": 1
+  },
+  "deployment_mode": "isolated lab with backend authentication",
+  "authorized_graphql_reads_worked": true,
+  "registry_read_only_write_rejected_http": 403
 }

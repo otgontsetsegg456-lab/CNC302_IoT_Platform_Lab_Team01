@@ -139,7 +139,7 @@ class SQLControls(unittest.IsolatedAsyncioTestCase):
         api = load_nodes([future, function("influx_sql"), function("readings", device_type),
                           function("device_stats", query_type)], {
             "httpx": SimpleNamespace(AsyncClient=lambda **_kwargs: Client()),
-            "INFLUX_URL": "https://influx.example", "INFLUX_DB": "cnc302",
+            "INFLUX_URL": "https://influx.example", "INFLUX_DB": "cnc302", "INFLUX_TOKEN": "fixture",
             "Reading": SimpleNamespace, "DeviceStats": SimpleNamespace,
         })
         info = SimpleNamespace(context={"principal": SimpleNamespace(require=Mock())})
@@ -148,6 +148,7 @@ class SQLControls(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(post.await_count, 2)
         for call in post.await_args_list:
             request = call.kwargs["json"]
+            self.assertEqual(call.kwargs["headers"], {"Authorization": "Bearer fixture"})
             self.assertEqual(request["params"], {"device": device})
             self.assertIn("WHERE device = $device", request["q"])
             self.assertNotIn(device, request["q"])
