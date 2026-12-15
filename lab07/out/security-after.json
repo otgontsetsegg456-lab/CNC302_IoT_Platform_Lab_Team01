@@ -1,8 +1,8 @@
 {
   "phase": "after",
-  "evidence": "prior_runtime_checks_and_local_defensive_unit_tests",
+  "evidence": "defensive_runtime_checks_on_fixed_api",
   "suite_executed": false,
-  "deliberate_criticals": null,
+  "deliberate_criticals": 0,
   "infra_criticals": 1,
   "results": [
     {
@@ -11,8 +11,8 @@
       "severity": "high",
       "deliberate": false,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "runtime",
-      "detail": "API: токенгүй devices хүсэлтийг татгалзсан.",
+      "evidence_type": "defensive_runtime",
+      "detail": "GraphQL төхөөрөмжийн аноним жагсаалтыг татгалзсан.",
       "control": "Эрхгүй Principal"
     },
     {
@@ -21,8 +21,8 @@
       "severity": "critical",
       "deliberate": true,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "defensive_unit_test",
-      "detail": "Баталгаажуулагч алдаа өгөхөд 401 буцаасан. RS256, issuer, audience тохиргоог дамжуулсныг шалгасан.",
+      "evidence_type": "defensive_runtime",
+      "detail": "Зөв гарын үсэгтэй дотоод тестийн токеныг өөр түлхүүрээр шалгахад HTTP 401.",
       "control": "RS256 + Dex JWKS"
     },
     {
@@ -31,8 +31,8 @@
       "severity": "high",
       "deliberate": false,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "runtime",
-      "detail": "API: viewer-ийн status хүсэлтийг татгалзсан.",
+      "evidence_type": "defensive_runtime",
+      "detail": "Dex-ийн viewer хэрэглэгчийн status командыг RBAC татгалзсан.",
       "control": "device:command"
     },
     {
@@ -41,8 +41,8 @@
       "severity": "high",
       "deliberate": true,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "defensive_unit_test",
-      "detail": "Хугацаа дууссан, дуусах мөчтэй тэнцүү exp утгыг татгалзсан. exp заавал шаардах тохиргоог шалгасан.",
+      "evidence_type": "defensive_runtime",
+      "detail": "Хугацаа дууссан дотоод тестийн токенд HTTP 401.",
       "control": "exp заавал, цагтай тулгана"
     },
     {
@@ -51,8 +51,8 @@
       "severity": "low",
       "deliberate": true,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "defensive_unit_test",
-      "detail": "Үндсэн болон production тохиргоо introspection-ийг хаах өргөтгөлтэй, dev тохиргоо уг өргөтгөлгүй.",
+      "evidence_type": "defensive_runtime",
+      "detail": "Production схемийн introspection хүсэлт татгалзсан.",
       "control": "DisableIntrospection"
     },
     {
@@ -61,8 +61,8 @@
       "severity": "medium",
       "deliberate": true,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "defensive_unit_test",
-      "detail": "Гүн 6, alias 15, токен 1000 гэсэн хязгааруудыг схемд дамжуулсныг шалгасан.",
+      "evidence_type": "defensive_runtime",
+      "detail": "15 alias тэнцсэн. 16 alias татгалзсан.",
       "control": "6 / 15 / 1000"
     },
     {
@@ -71,8 +71,8 @@
       "severity": "high",
       "deliberate": false,
       "status": "ТЭНЦСЭН",
-      "evidence_type": "defensive_unit_test",
-      "detail": "Апострофтой энгийн төхөөрөмжийн нэр readings ба deviceStats-ын HTTP хүсэлтэд SQL параметрээр дамжсан.",
+      "evidence_type": "defensive_runtime",
+      "detail": "Апострофтой нэрийг SQL утгаар дамжуулж 0 дээж, null статистик буцаасан.",
       "control": "SQL params.device"
     },
     {
@@ -81,8 +81,8 @@
       "severity": "high",
       "deliberate": false,
       "status": "УНАСАН",
-      "evidence_type": "runtime",
-      "detail": "REST хэмжилтийн SQL уншилт HTTP 200.",
+      "evidence_type": "defensive_runtime",
+      "detail": "InfluxDB-ийн энгийн SQL уншилт HTTP 200.",
       "control": "Үйлчилгээний тохиргоо"
     },
     {
@@ -91,13 +91,13 @@
       "severity": "medium",
       "deliberate": false,
       "status": "АНХААР",
-      "evidence_type": "runtime",
-      "detail": "/devices?limit=50 энгийн уншилт HTTP 200.",
+      "evidence_type": "defensive_runtime",
+      "detail": "Бүртгэлийн энгийн жагсаалт HTTP 200.",
       "control": "Үйлчилгээний тохиргоо"
     }
   ],
   "runtime_summary": {
-    "ТЭНЦСЭН": 2,
+    "ТЭНЦСЭН": 7,
     "АНХААР": 1,
     "УНАСАН": 1
   },
@@ -118,5 +118,7 @@
     ],
     "verification_limits": "JWT and Strawberry integration use test doubles. Original lab suite was not run.",
     "deliberate_control_failures": 0
-  }
+  },
+  "defensive_suite_executed": true,
+  "metrics_scope": "verify_fixed_service.py"
 }

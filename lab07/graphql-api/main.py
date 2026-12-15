@@ -335,9 +335,9 @@ class Query:
             f"FROM telemetry WHERE device = $device AND time > now() - INTERVAL '{hours} hours'",
             device=device,
         )
-        if not rows:
-            return DeviceStats(avg=None, min=None, max=None, samples=0)
-        return DeviceStats(**rows[0])
+        row = rows[0] if rows else {}
+        return DeviceStats(avg=row.get("avg"), min=row.get("min"),
+                           max=row.get("max"), samples=row.get("samples", 0))
 
 
 @strawberry.type
