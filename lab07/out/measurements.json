@@ -1,0 +1,123 @@
+{
+  "rbac": {
+    "viewer": {
+      "alg": "RS256",
+      "groups": false,
+      "email_verified": true,
+      "role": "viewer",
+      "perms": 2,
+      "devices": 1,
+      "readings": true,
+      "sendCommand": false
+    },
+    "operator": {
+      "alg": "RS256",
+      "groups": false,
+      "email_verified": true,
+      "role": "operator",
+      "perms": 3,
+      "devices": 1,
+      "readings": true,
+      "sendCommand": true
+    },
+    "admin": {
+      "alg": "RS256",
+      "groups": false,
+      "email_verified": true,
+      "role": "admin",
+      "perms": 5,
+      "devices": 1,
+      "readings": true,
+      "sendCommand": true
+    }
+  },
+  "health": {
+    "status": "ok",
+    "checks": {
+      "registry": 200,
+      "influxdb": 200
+    }
+  },
+  "rest_graphql": {
+    "5": {
+      "gql_requests": 1,
+      "gql_ms": 171.11000500005957,
+      "gql_bytes": 4189,
+      "gql_devices_with_readings": 5,
+      "rest_requests": 6,
+      "rest_ms_without_list": 51.06240700001763,
+      "rest_total_ms": 87.05619600004866,
+      "rest_bytes_without_list": 3947,
+      "rest_total_bytes": 4260
+    },
+    "50": {
+      "gql_requests": 1,
+      "gql_ms": 811.5344220000225,
+      "gql_bytes": 41668,
+      "gql_devices_with_readings": 50,
+      "rest_requests": 51,
+      "rest_ms_without_list": 495.3473739999481,
+      "rest_total_ms": 586.3291680000202,
+      "rest_bytes_without_list": 39446,
+      "rest_total_bytes": 42370
+    }
+  },
+  "aggregation": {
+    "24-sql": {
+      "bytes": 83,
+      "stats": {
+        "avg": 22.86992105263158,
+        "min": 22.067,
+        "max": 23.738,
+        "samples": 76
+      },
+      "median_ms": 19.736026999964906
+    },
+    "24-python": {
+      "bytes": 83,
+      "stats": {
+        "avg": 22.86992105263158,
+        "min": 22.067,
+        "max": 23.738,
+        "samples": 76
+      },
+      "median_ms": 18.160847999979524
+    },
+    "720-sql": {
+      "bytes": 86,
+      "stats": {
+        "avg": 24.871717534849594,
+        "min": 20.873,
+        "max": 27.332,
+        "samples": 1363
+      },
+      "median_ms": 20.504812000012862
+    },
+    "720-python": {
+      "bytes": 86,
+      "stats": {
+        "avg": 24.871717534849598,
+        "min": 20.873,
+        "max": 27.332,
+        "samples": 1363
+      },
+      "median_ms": 23.09723500002292
+    }
+  },
+  "realtime": {
+    "poll": {
+      "requests": 60,
+      "bytes": 7320,
+      "delay_ms": 1353.9099710398707,
+      "delay_samples": 29
+    },
+    "ws": {
+      "connections": 1,
+      "frames": 151,
+      "devices": 5,
+      "bytes": 21048,
+      "delay_samples": 30,
+      "delay_ms": 2.5229166666666667
+    }
+  }
+}

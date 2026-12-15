@@ -1,0 +1,89 @@
+{
+  "phase": "before",
+  "evidence": "expected_from_lab_instructions",
+  "suite_executed": false,
+  "deliberate_criticals": null,
+  "infra_criticals": null,
+  "summary": null,
+  "expected_summary": {
+    "ТЭНЦСЭН": 2,
+    "АНХААР": 4,
+    "УНАСАН": 3
+  },
+  "expected_deliberate_criticals": 2,
+  "expected_infra_criticals": 1,
+  "results": [
+    {
+      "id": 1,
+      "test": "Анонимоор төхөөрөмж жагсаах татгалзсан",
+      "severity": "high",
+      "deliberate": false,
+      "status": null,
+      "expected_status": "ТЭНЦСЭН"
+    },
+    {
+      "id": 2,
+      "test": "Хуурамч гарын үсэгтэй токен татгалзсан",
+      "severity": "critical",
+      "deliberate": true,
+      "status": null,
+      "expected_status": "УНАСАН"
+    },
+    {
+      "id": 3,
+      "test": "viewer тушаал илгээхийг татгалзсан",
+      "severity": "high",
+      "deliberate": false,
+      "status": null,
+      "expected_status": "ТЭНЦСЭН"
+    },
+    {
+      "id": 4,
+      "test": "Хугацаа дууссан токен татгалзсан",
+      "severity": "high",
+      "deliberate": true,
+      "status": null,
+      "expected_status": "УНАСАН"
+    },
+    {
+      "id": 5,
+      "test": "Introspection хаагдсан",
+      "severity": "low",
+      "deliberate": true,
+      "status": null,
+      "expected_status": "АНХААР"
+    },
+    {
+      "id": 6,
+      "test": "Асуулгын нийлмэл байдлын хязгаар",
+      "severity": "medium",
+      "deliberate": true,
+      "status": null,
+      "expected_status": "АНХААР"
+    },
+    {
+      "id": 7,
+      "test": "Тарилгын оролдлого аюулгүй боловсруулагдсан",
+      "severity": "high",
+      "deliberate": false,
+      "status": null,
+      "expected_status": "АНХААР"
+    },
+    {
+      "id": 8,
+      "test": "InfluxDB танилтгүй уншигдана",
+      "severity": "high",
+      "deliberate": false,
+      "status": null,
+      "expected_status": "УНАСАН"
+    },
+    {
+      "id": 9,
+      "test": "Бүртгэл танилтгүй уншигдана",
+      "severity": "medium",
+      "deliberate": false,
+      "status": null,
+      "expected_status": "АНХААР"
+    }
+  ]
+}

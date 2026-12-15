@@ -23,25 +23,37 @@ overlay: `docker compose -f docker-compose.yml -f docker-compose.tb.yml
 ⚠ Байршил: энэ үйлчилгээ ҮҮЛНИЙ давхаргад (зөөврийн компьютер) ажиллана.
   Pi 3B нь зөвхөн ирмэгийн үүрэгтэй.
 
-⚠ ОЮУТНЫ ДААЛГАВАР: `# TODO(оюутан)` гэсэн хэсгүүдийг бөглөнө.
-⚠ Энэ файлд ХОЁР САНААТАЙ ЭМЗЭГ БАЙДАЛ бий. Тэмдэглэгээг нь хайж ол.
 """
 from __future__ import annotations
 
+import asyncio
 import os
+import time
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import Optional
+from typing import Annotated, Optional
 
 import httpx
+import paho.mqtt.client as mqtt
 import strawberry
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, WebSocket, WebSocketDisconnect
+from jose import JWTError, jwt
+from starlette.concurrency import run_in_threadpool
+from strawberry.extensions import (
+    DisableIntrospection,
+    MaxAliasesLimiter,
+    MaxTokensLimiter,
+    QueryDepthLimiter,
+)
 from strawberry.fastapi import GraphQLRouter
 
 # Хостоос: http://localhost:8090 / compose сүлжээн дотроос: http://registry:8090
 REGISTRY_URL = os.environ.get("REGISTRY_URL", "http://localhost:8090")
 INFLUX_URL = os.environ.get("INFLUX_URL", "http://localhost:8181")
 INFLUX_DB = os.environ.get("INFLUX_DB", "cnc302")
-OIDC_ISSUER = os.environ.get("OIDC_ISSUER", "http://dex:5556/dex")
+OIDC_ISSUER = os.environ.get("OIDC_ISSUER", "http://dex:5556/dex").rstrip("/")
+MQTT_HOST = os.environ.get("MQTT_HOST", "emqx")
+MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
 
 # UNS-ийн байрлал — тушаалын сэдэв үүсгэхэд хэрэгтэй (Лаб 3)
 SITE = os.environ.get("SITE", "shutis")
@@ -64,6 +76,7 @@ class Principal:
     subject: str
     roles: list[str]
     tenant: str = "default"
+    expires_at: int | None = None
 
     @property
     def permissions(self) -> set[str]:
@@ -83,27 +96,67 @@ class Principal:
 ANONYMOUS = Principal(subject="anonymous", roles=[])
 
 
-def decode_token(token: str) -> Principal:
-    """
-    OIDC токеныг задлан шинжилнэ.
+_jwks_cache: dict[str, dict] = {}
+_jwks_fetched_at = float("-inf")
+_jwks_lock = asyncio.Lock()
+_lab_roles = {"admin@cnc302.mn": "admin", "operator@cnc302.mn": "operator"}
 
-    # ⚠ САНААТАЙ ЭМЗЭГ БАЙДАЛ (Лаб 7-д засна) #1:
-    #   гарын үсгийг ШАЛГАХГҮЙ, `exp`-ийг ч шалгахгүй. Хэн ч дурын
-    #   claims бичээд admin болно. Лаб 7-ын Алхам 6-д үүнийг халдлагаар
-    #   нотолж, Алхам 7.1-д засна.
-    #
-    # TODO(оюутан): Dex-ийн JWKS-ээр гарын үсгийг шалгах (README 7.1):
-    #   jwks_uri-г {OIDC_ISSUER}/.well-known/openid-configuration-оос ав,
-    #   jwt.decode(token, jwks, algorithms=["RS256"], audience="cnc302",
-    #              issuer=OIDC_ISSUER, options={...})
-    """
-    from jose import jwt
-    claims = jwt.get_unverified_claims(token)   # ← ЭМЗЭГ
-    roles = claims.get("groups") or claims.get("roles") or ["viewer"]
-    if isinstance(roles, str):
-        roles = [roles]
-    return Principal(subject=claims.get("sub", "unknown"), roles=list(roles),
-                     tenant=claims.get("tenant", "default"))
+
+async def _signing_key(kid: str) -> dict:
+    global _jwks_cache, _jwks_fetched_at
+    async with _jwks_lock:
+        age = time.monotonic() - _jwks_fetched_at
+        # Refresh on rotation, with a cooldown for repeated unknown key IDs.
+        if age >= 300 or (kid not in _jwks_cache and age >= 5):
+            _jwks_fetched_at = time.monotonic()
+            try:
+                async with httpx.AsyncClient(timeout=5) as client:
+                    response = await client.get(f"{OIDC_ISSUER}/.well-known/openid-configuration")
+                    response.raise_for_status()
+                    discovery = response.json()
+                    if discovery["issuer"] != OIDC_ISSUER:
+                        raise JWTError("OIDC issuer mismatch")
+                    response = await client.get(discovery["jwks_uri"])
+                    response.raise_for_status()
+                    keys = {
+                        key["kid"]: key for key in response.json()["keys"]
+                        if key.get("kty") == "RSA" and key.get("kid")
+                        and key.get("alg", "RS256") == "RS256"
+                        and key.get("use", "sig") == "sig"
+                    }
+                    if not keys:
+                        raise JWTError("No OIDC signing keys")
+                    _jwks_cache = keys
+            except (JWTError, httpx.HTTPError, KeyError, ValueError, TypeError, AttributeError) as exc:
+                _jwks_cache = {}
+                raise JWTError("OIDC key lookup failed") from exc
+        if kid not in _jwks_cache:
+            raise JWTError("Unknown key ID")
+        return _jwks_cache[kid]
+
+
+async def decode_token(token: str) -> Principal:
+    header = jwt.get_unverified_header(token)
+    kid = header.get("kid")
+    if header.get("alg") != "RS256" or not isinstance(kid, str) or not kid:
+        raise JWTError("Invalid signing header")
+    key = await _signing_key(kid)
+    claims = await run_in_threadpool(
+        jwt.decode, token, key, algorithms=["RS256"], audience="cnc302",
+        issuer=OIDC_ISSUER, options={
+            "require_exp": True, "require_iss": True, "require_aud": True,
+            "require_sub": True, "verify_at_hash": False,
+        },
+    )
+    expires_at = int(claims["exp"])
+    if time.time() >= expires_at:
+        raise JWTError("Token expired")
+    email = claims.get("email")
+    role = "viewer"
+    if claims.get("email_verified") is True and isinstance(email, str):
+        role = _lab_roles.get(email, role)
+    return Principal(subject=claims["sub"], roles=[role],
+                     tenant=claims.get("tenant", "default"), expires_at=expires_at)
 
 
 async def get_principal(authorization: Optional[str] = Header(None)) -> Principal:
@@ -112,9 +165,9 @@ async def get_principal(authorization: Optional[str] = Header(None)) -> Principa
     if not authorization.lower().startswith("bearer "):
         raise HTTPException(401, "Bearer токен шаардлагатай")
     try:
-        return decode_token(authorization.split(" ", 1)[1])
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(401, f"Токен буруу: {exc}") from exc
+        return await decode_token(authorization.split(" ", 1)[1])
+    except (JWTError, TypeError, ValueError, OverflowError) as exc:
+        raise HTTPException(401, "Токен хүчингүй") from exc
 
 
 # ─────────────────────── Registry клиент (Лаб 2) ───────────────────────
@@ -139,10 +192,12 @@ class RegistryClient:
 registry = RegistryClient(REGISTRY_URL)
 
 
-async def influx_sql(q: str) -> list[dict]:
+async def influx_sql(q: str, **params) -> list[dict]:
+    payload = {"db": INFLUX_DB, "q": q, "format": "json"}
+    if params:
+        payload["params"] = params
     async with httpx.AsyncClient(timeout=30) as c:
-        r = await c.post(f"{INFLUX_URL}/api/v3/query_sql",
-                         json={"db": INFLUX_DB, "q": q, "format": "json"})
+        r = await c.post(f"{INFLUX_URL}/api/v3/query_sql", json=payload)
         r.raise_for_status()
         return r.json()
 
@@ -167,6 +222,14 @@ class Firmware:
 
 
 @strawberry.type
+class DeviceStats:
+    avg: float | None
+    min: float | None
+    max: float | None
+    samples: int
+
+
+@strawberry.type
 class Device:
     id: str
     name: str
@@ -186,8 +249,9 @@ class Device:
         p.require("telemetry:read")
         rows = await influx_sql(
             f"SELECT time, device, temperature, humidity, vibration_rms "
-            f"FROM telemetry WHERE device = '{self.name}' "
-            f"ORDER BY time DESC LIMIT {min(limit, 500)}")
+            f"FROM telemetry WHERE device = $device "
+            f"ORDER BY time DESC LIMIT {max(0, min(int(limit), 500))}",
+            device=self.name)
         return [Reading(time=str(r.get("time")), device=str(r.get("device")),
                         temperature=r.get("temperature"),
                         humidity=r.get("humidity"),
@@ -260,9 +324,20 @@ class Query:
                         temperature=r.get("temperature"),
                         vibration_rms=r.get("vibration_rms")) for r in rows]
 
-    # TODO(оюутан): `deviceStats(device: String!, hours: Int!)` талбар нэмнэ
-    #   — дундаж, хамгийн их, хамгийн бага температур, дээжийн тоог буцаана.
-    #   InfluxDB-д нэгтгэлийг хийлгэнэ (SQL-ийн avg/min/max), Python дээр биш.
+    @strawberry.field
+    async def device_stats(self, info: strawberry.Info, device: str, hours: int) -> DeviceStats:
+        info.context["principal"].require("telemetry:read")
+        if not 1 <= hours <= 720:
+            raise ValueError("hours must be between 1 and 720")
+        rows = await influx_sql(
+            "SELECT avg(temperature) AS avg, min(temperature) AS min, "
+            "max(temperature) AS max, count(temperature) AS samples "
+            f"FROM telemetry WHERE device = $device AND time > now() - INTERVAL '{hours} hours'",
+            device=device,
+        )
+        if not rows:
+            return DeviceStats(avg=None, min=None, max=None, samples=0)
+        return DeviceStats(**rows[0])
 
 
 @strawberry.type
@@ -279,23 +354,104 @@ class Mutation:
                 f"(хэрэгжүүлээгүй — оюутны даалгавар)")
 
 
-# ⚠ САНААТАЙ ЭМЗЭГ БАЙДАЛ (Лаб 7-д засна) #2:
-#   introspection НЭЭЛТТЭЙ, асуулгын гүн/нийлмэл байдлын ХЯЗГААР БАЙХГҮЙ.
-#   Нэг хүсэлтэд 200 давхар нэрлэсэн (alias) талбар бичээд серверийг
-#   ачаалж болно — REST-д боломжгүй DoS вектор.
-#   Засварын чиглэл (README 7.2): strawberry.extensions-ийн
-#   MaxAliasesLimiter, MaxTokensLimiter, QueryDepthLimiter,
-#   DisableIntrospection.
-schema = strawberry.Schema(query=Query, mutation=Mutation)
+extensions = [
+    QueryDepthLimiter(max_depth=6),
+    MaxAliasesLimiter(max_alias_count=15),
+    MaxTokensLimiter(max_token_count=1000),
+]
+if os.environ.get("ENV") != "dev":
+    extensions.append(DisableIntrospection())
+schema = strawberry.Schema(query=Query, mutation=Mutation, extensions=extensions)
 
 
 async def context_getter(principal: Principal = Depends(get_principal)) -> dict:
     return {"principal": principal}
 
 
-app = FastAPI(title="CNC302 GraphQL API", version="lab07")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    loop = asyncio.get_running_loop()
+    subscribers: set[asyncio.Queue[str]] = set()
+    app.state.telemetry_subscribers = subscribers
+
+    def fan_out(message: str) -> None:
+        for queue in subscribers:
+            if queue.full():
+                queue.get_nowait()
+            queue.put_nowait(message)
+
+    def on_connect(client, userdata, flags, reason_code, properties):
+        if reason_code == 0:
+            client.subscribe("cnc302/+/+/+/+/telemetry")
+
+    def on_message(client, userdata, message):
+        try:
+            payload = message.payload.decode("utf-8")
+        except UnicodeDecodeError:
+            return
+        loop.call_soon_threadsafe(fan_out, payload)
+
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+    client.on_connect = on_connect
+    client.on_message = on_message
+    client.connect_async(MQTT_HOST, MQTT_PORT)
+    client.loop_start()
+    try:
+        yield
+    finally:
+        client.disconnect()
+        await asyncio.to_thread(client.loop_stop)
+
+
+app = FastAPI(title="CNC302 GraphQL API", version="lab07", lifespan=lifespan)
 app.include_router(GraphQLRouter(schema, context_getter=context_getter),
                    prefix="/graphql")
+
+
+@app.websocket("/ws/telemetry")
+async def telemetry(websocket: WebSocket, authorization: Annotated[str | None, Header()] = None):
+    # Browser WebSockets cannot set an Authorization header. The lab client may
+    # supply its token in the query string, with the header taking precedence.
+    if authorization is None and (query_token := websocket.query_params.get("token")):
+        authorization = f"Bearer {query_token}"
+    try:
+        principal = await get_principal(authorization)
+        principal.require("telemetry:read")
+    except (HTTPException, PermissionError):
+        await websocket.close(code=1008)
+        return
+
+    async def wait_for_disconnect():
+        while (await websocket.receive())["type"] != "websocket.disconnect":
+            pass
+
+    queue: asyncio.Queue[str] = asyncio.Queue(maxsize=100)
+    subscribers = websocket.app.state.telemetry_subscribers
+    await websocket.accept()
+    subscribers.add(queue)
+    disconnected = asyncio.create_task(wait_for_disconnect())
+    try:
+        async with asyncio.timeout(principal.expires_at - time.time()):
+            while True:
+                message = asyncio.create_task(queue.get())
+                try:
+                    done, _ = await asyncio.wait(
+                        (message, disconnected), return_when=asyncio.FIRST_COMPLETED)
+                    if disconnected in done:
+                        return
+                    await websocket.send_text(message.result())
+                finally:
+                    if not message.done():
+                        message.cancel()
+                        await asyncio.gather(message, return_exceptions=True)
+    except TimeoutError:
+        await websocket.close(code=1008, reason="Token expired")
+    except WebSocketDisconnect:
+        pass
+    finally:
+        subscribers.discard(queue)
+        disconnected.cancel()
+        await asyncio.gather(disconnected, return_exceptions=True)
 
 
 @app.get("/health")
