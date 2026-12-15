@@ -39,7 +39,7 @@ from urllib.parse import quote
 
 import httpx
 import paho.mqtt.client as mqtt
-from fastapi import Body, FastAPI, HTTPException, UploadFile, File
+from fastapi import Body, FastAPI, HTTPException, Request, UploadFile, File
 from fastapi.responses import JSONResponse
 from paho.mqtt.enums import CallbackAPIVersion
 from pydantic import BaseModel, Field
@@ -60,6 +60,8 @@ SITE = os.getenv("SITE", "shutis")
 AREA = os.getenv("AREA", "mhts")
 LINE = os.getenv("LINE", "lab")
 CHUNK = int(os.getenv("CHUNK_SIZE", "4096"))
+REGISTRY_READ_TOKEN = os.getenv("REGISTRY_READ_TOKEN", "")
+REGISTRY_ADMIN_TOKEN = os.getenv("REGISTRY_ADMIN_TOKEN", "")
 
 FW_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -289,6 +291,26 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="CNC302 Device Registry", version="1.0", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def authenticate_registry(request: Request, call_next):
+    if not (REGISTRY_ADMIN_TOKEN or REGISTRY_READ_TOKEN) or (
+            request.method == "GET" and request.url.path == "/health"):
+        return await call_next(request)
+    scheme, _, token = request.headers.get("Authorization", "").partition(" ")
+    if scheme.lower() != "bearer" or not token:
+        return JSONResponse({"detail": "Bearer token required"}, status_code=401,
+                            headers={"WWW-Authenticate": "Bearer"})
+    token_bytes = token.encode()
+    if REGISTRY_ADMIN_TOKEN and secrets.compare_digest(token_bytes, REGISTRY_ADMIN_TOKEN.encode()):
+        return await call_next(request)
+    if REGISTRY_READ_TOKEN and secrets.compare_digest(token_bytes, REGISTRY_READ_TOKEN.encode()):
+        if request.method == "GET" and request.url.path in {"/devices", "/firmware"}:
+            return await call_next(request)
+        return JSONResponse({"detail": "Registry write access denied"}, status_code=403)
+    return JSONResponse({"detail": "Invalid bearer token"}, status_code=401,
+                        headers={"WWW-Authenticate": "Bearer"})
 
 
 # ─────────────────────────── Загварууд ───────────────────────────

@@ -21,9 +21,7 @@ datasources:
       dbName: cnc302
       httpMode: POST
       insecureGrpc: true
-    # InfluxDB `--without-auth` горимд ажиллаж байгаа тул токен шаардлагагүй.
-    # Нэвтрэлт асаавал (Лаб 7-ын Zero Trust хэлэлцүүлэг):
-    # secureJsonData:
-    #   token: '<influxdb3 create token --admin-ээр авсан токен>'
+    secureJsonData:
+      token: $INFLUX_TOKEN
     isDefault: true
     editable: true

@@ -1,0 +1,34 @@
+# Apply after docker-compose.yml. Start InfluxDB alone to create the initial
+# operator token before starting token-dependent services.
+services:
+  influxdb:
+    command:
+      - influxdb3
+      - serve
+      - --node-id=cnc302-node0
+      - --object-store=file
+      - --data-dir=/home/influxdb3/.influxdb3
+      - --http-bind=0.0.0.0:8181
+      - --disable-authz=health
+    ports: !override
+      - "127.0.0.1:8181:8181"
+
+  registry:
+    environment:
+      REGISTRY_READ_TOKEN: "${REGISTRY_READ_TOKEN:?Set the Lab 7 registry read token}"
+      REGISTRY_ADMIN_TOKEN: "${REGISTRY_ADMIN_TOKEN:?Set the Lab 7 registry admin token}"
+    ports: !override
+      - "127.0.0.1:8090:8090"
+
+  graphql-api:
+    environment:
+      REGISTRY_READ_TOKEN: "${REGISTRY_READ_TOKEN:?Set the Lab 7 registry read token}"
+      INFLUX_TOKEN: "${INFLUX_TOKEN:-}"
+
+  grafana:
+    environment:
+      INFLUX_TOKEN: "${INFLUX_TOKEN:-}"
+
+  nodered:
+    environment:
+      INFLUX_TOKEN: "${INFLUX_TOKEN:-}"

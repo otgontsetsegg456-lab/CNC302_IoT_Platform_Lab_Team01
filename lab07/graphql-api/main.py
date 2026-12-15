@@ -51,6 +51,8 @@ from strawberry.fastapi import GraphQLRouter
 REGISTRY_URL = os.environ.get("REGISTRY_URL", "http://localhost:8090")
 INFLUX_URL = os.environ.get("INFLUX_URL", "http://localhost:8181")
 INFLUX_DB = os.environ.get("INFLUX_DB", "cnc302")
+INFLUX_TOKEN = os.environ.get("INFLUX_TOKEN", "")
+REGISTRY_READ_TOKEN = os.environ.get("REGISTRY_READ_TOKEN", "")
 OIDC_ISSUER = os.environ.get("OIDC_ISSUER", "http://dex:5556/dex").rstrip("/")
 MQTT_HOST = os.environ.get("MQTT_HOST", "emqx")
 MQTT_PORT = int(os.environ.get("MQTT_PORT", "1883"))
@@ -173,23 +175,20 @@ async def get_principal(authorization: Optional[str] = Header(None)) -> Principa
 # ─────────────────────── Registry клиент (Лаб 2) ───────────────────────
 
 class RegistryClient:
-    """
-    Лаб 2-ын бүртгэлийн REST клиент. Токен, session хэрэггүй — энэ бол
-    лабораторийн энгийн байдал бөгөөд Лаб 7-ын шүүмжлэлийн сэдэв:
-    дотоод үйлчилгээ хоорондын танилт БАЙХГҮЙ (Zero Trust зөрчсөн).
-    """
+    """Лаб 2-ын бүртгэлийн REST клиент."""
 
-    def __init__(self, base: str) -> None:
+    def __init__(self, base: str, token: str) -> None:
         self.base = base.rstrip("/")
+        self.headers = {"Authorization": f"Bearer {token}"} if token else {}
 
     async def get(self, path: str, **params):
         async with httpx.AsyncClient(timeout=15) as c:
-            r = await c.get(f"{self.base}{path}", params=params)
+            r = await c.get(f"{self.base}{path}", params=params, headers=self.headers)
             r.raise_for_status()
             return r.json()
 
 
-registry = RegistryClient(REGISTRY_URL)
+registry = RegistryClient(REGISTRY_URL, REGISTRY_READ_TOKEN)
 
 
 async def influx_sql(q: str, **params) -> list[dict]:
@@ -197,7 +196,8 @@ async def influx_sql(q: str, **params) -> list[dict]:
     if params:
         payload["params"] = params
     async with httpx.AsyncClient(timeout=30) as c:
-        r = await c.post(f"{INFLUX_URL}/api/v3/query_sql", json=payload)
+        headers = {"Authorization": f"Bearer {INFLUX_TOKEN}"} if INFLUX_TOKEN else {}
+        r = await c.post(f"{INFLUX_URL}/api/v3/query_sql", json=payload, headers=headers)
         r.raise_for_status()
         return r.json()
 
@@ -463,6 +463,8 @@ async def health() -> dict:
             try:
                 r = await c.get(url)
                 out["checks"][name] = r.status_code
+                if not r.is_success:
+                    out["status"] = "degraded"
             except Exception as exc:  # noqa: BLE001
                 out["checks"][name] = str(exc)
                 out["status"] = "degraded"

@@ -111,6 +111,13 @@ async def run():
         record(8, influx.status_code in {401, 403}, f"Lab InfluxDB normal read returned HTTP {influx.status_code}.", "high")
         record(9, registry.status_code in {401, 403}, f"Lab registry normal read returned HTTP {registry.status_code}.",
                "medium", issue=warn)
+        if main.INFLUX_TOKEN and main.REGISTRY_READ_TOKEN:
+            listing = (await graphql("{ devices(limit:1) { name } }", token)).json()
+            assert "devices" in listing.get("data", {}), "GraphQL could not read the protected registry"
+            assert stats.json().get("data"), "GraphQL could not query protected InfluxDB"
+            read_only = await network.post(f"{main.REGISTRY_URL}/devices", json={"count": 1},
+                headers={"Authorization": f"Bearer {main.REGISTRY_READ_TOKEN}"})
+            assert read_only.status_code == 403, "The registry read token must be denied write access"
 
     checks.sort(key=lambda item: item["id"])
     counts = Counter(item["status"] for item in checks)
