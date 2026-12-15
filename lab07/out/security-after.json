@@ -1,0 +1,105 @@
+{
+  "phase": "after",
+  "evidence": "routine_runtime_checks_and_defensive_code_review",
+  "suite_executed": false,
+  "deliberate_criticals": null,
+  "infra_criticals": 1,
+  "summary": {
+    "ТЭНЦСЭН": 2,
+    "АНХААР": 1,
+    "УНАСАН": 1
+  },
+  "code_reviewed": 5,
+  "results": [
+    {
+      "id": 1,
+      "test": "Анонимоор төхөөрөмж жагсаах татгалзсан",
+      "severity": "high",
+      "deliberate": false,
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "runtime",
+      "detail": "API: токенгүй devices хүсэлтийг татгалзсан.",
+      "control": "Эрхгүй Principal"
+    },
+    {
+      "id": 2,
+      "test": "Хуурамч гарын үсэгтэй токен татгалзсан",
+      "severity": "critical",
+      "deliberate": true,
+      "status": null,
+      "evidence_type": "code_review",
+      "detail": "Эх кодоос гарын үсгийн шалгалтыг нягталсан.",
+      "control": "RS256 + Dex JWKS"
+    },
+    {
+      "id": 3,
+      "test": "viewer тушаал илгээхийг татгалзсан",
+      "severity": "high",
+      "deliberate": false,
+      "status": "ТЭНЦСЭН",
+      "evidence_type": "runtime",
+      "detail": "API: viewer-ийн status хүсэлтийг татгалзсан.",
+      "control": "device:command"
+    },
+    {
+      "id": 4,
+      "test": "Хугацаа дууссан токен татгалзсан",
+      "severity": "high",
+      "deliberate": true,
+      "status": null,
+      "evidence_type": "code_review",
+      "detail": "Эх кодоос exp шалгалтыг нягталсан.",
+      "control": "exp заавал, цагтай тулгана"
+    },
+    {
+      "id": 5,
+      "test": "Introspection хаагдсан",
+      "severity": "low",
+      "deliberate": true,
+      "status": null,
+      "evidence_type": "code_review",
+      "detail": "Schema-д хаах өргөтгөл суусныг нягталсан.",
+      "control": "DisableIntrospection"
+    },
+    {
+      "id": 6,
+      "test": "Асуулгын нийлмэл байдлын хязгаар",
+      "severity": "medium",
+      "deliberate": true,
+      "status": null,
+      "evidence_type": "code_review",
+      "detail": "Гүн, alias, токены тохиргоог нягталсан.",
+      "control": "6 / 15 / 1000"
+    },
+    {
+      "id": 7,
+      "test": "Тарилгын оролдлого аюулгүй боловсруулагдсан",
+      "severity": "high",
+      "deliberate": false,
+      "status": null,
+      "evidence_type": "code_review",
+      "detail": "Эх кодод WHERE параметржилтийг нягталсан.",
+      "control": "SQL params.device"
+    },
+    {
+      "id": 8,
+      "test": "InfluxDB танилтгүй уншигдана",
+      "severity": "high",
+      "deliberate": false,
+      "status": "УНАСАН",
+      "evidence_type": "runtime",
+      "detail": "REST хэмжилтийн SQL уншилт HTTP 200.",
+      "control": "Үйлчилгээний тохиргоо"
+    },
+    {
+      "id": 9,
+      "test": "Бүртгэл танилтгүй уншигдана",
+      "severity": "medium",
+      "deliberate": false,
+      "status": "АНХААР",
+      "evidence_type": "runtime",
+      "detail": "/devices?limit=50 энгийн уншилт HTTP 200.",
+      "control": "Үйлчилгээний тохиргоо"
+    }
+  ]
+}
