@@ -10,8 +10,8 @@
 - MQTT fixture болон InfluxDB-ийн бичлэгээр `ok`, `warning`, `degraded`, `stale` шийдвэрүүдийг туршив.
 - 20 минутын температурын holdout таамгийг өмнөх бодит өгөгдөлтэй харьцуулав.
 - `guard_sql`-ийн хүлээн авах/татгалзах матриц болон дөрвөн Ollama асуултын хугацаа, SQL-ийн семантикийг үнэлэв.
-- Pi-ийн SSH гаралт: 954 MiB RAM, available 610 MiB, swap 2047 MiB, Docker mosquitto RSS 6.082 MiB.
-- Өмнөх Pi SSH snapshot-д K3s агент идэвхгүй байсан. Энэ удаа Pi-ийн `pi-team01.local` нэр шийдэгдээгүй, тухайн Wi-Fi сүлжээнд SSH/22 порт хариу өгөөгүй тул шинэ Pi хэмжилт авч чадсангүй.
+- Pi руу SSH-ээр холбогдож 5 удаагийн давтан хэмжилт авсан: 954 MiB RAM, available 601–610 MiB, swap ашиглалт 0, температур 50.5–51.5 °C, throttle flag 0x0; root диск дээр 18 GiB сул.
+- Pi дээр `k3s-agent` systemd unit байхгүй. Mosquitto Docker контейнер healthy, 5 sample-ийн RSS 5.746–6.391 MiB /128 MiB, CPU 0.05–9.18%, PIDs 226–227.
 - Хэрэглэгчийн зөвшөөрлөөр official installer-оор K3s v1.37.3+k3s1 суулгаж, `k3s-server` node-ийг Ready болгов. Бодит Allocatable, `kubectl top`, system pod RAM-ийг хэмжив.
 - Түр CPU HPA probe-ийн image таталт дууссаны дараа VM дээр HPA 1-ээс 4 pod хүртэл өсөв. Нэг snapshot-д CPU target 1740%/50% байв. Энэ нь Pi-д pinned edge workload биш, VM дээрх түр probe юм.
 
@@ -91,12 +91,12 @@ Guard-ийн үндсэн матрицын 8 кейсээс 5 нь татгал�
 
 | Бүрэлдэхүүн | Requests Mi | Limits Mi | Бодит хэмжилт / тайлбар |
 |---|---:|---:|---|
-| Pi OS RAM | — | — | Нийт 954 MiB, available 610 MiB, swap 2047 MiB, swap ашиглалт 0 |
-| Pi Docker mosquitto | — | 128 container | RSS 6.082 MiB |
+| Pi OS RAM | — | — | 954 MiB нийт; available 601–610 MiB (5 sample); swap 2047 MiB, ашиглалт 0; temp 50.5–51.5 °C, throttle 0x0 |
+| Pi Docker mosquitto | — | 128 container | Healthy; RSS 5.746–6.391 MiB, CPU 0.05–9.18%, PIDs 226–227 (5 sample) |
 | K3s mosquitto pod | 32 | 96 | YAML-ийн хүсэлт/хязгаар, K3s дээр ажиллуулаагүй |
 | edge-agent × 1 | 96 | 160 | YAML-ийн хүсэлт/хязгаар, K3s дээр ажиллуулаагүй |
 | Нийт edge pod requests (N=1) | **128** | **256** | Тооцоолсон, K3s RSS хэмжээгүй |
-| Pi K3s agent | — | — | Өмнөх SSH snapshot-д agent inactive; одоогийн Wi-Fi сүлжээнээс SSH хүрээгүй |
+| Pi K3s agent | — | — | `k3s-agent` systemd unit олдоогүй; кластерын node-д join хийгдээгүй |
 | Server VM node | — | — | Ready; capacity/allocatable 9 CPU, 3477852 Ki (≈3396 MiB) RAM; `kubectl top` 2253m CPU (25%), 1020Mi RAM (30%) |
 | K3s system pods | — | — | CoreDNS 38m/12Mi; local-path 1m/7Mi; metrics-server 105m/19Mi. Startup үеийн хэмжилт. Traefik install job CrashLoopBackOff |
 
@@ -126,6 +126,6 @@ Pi agent node кластерт холбогдоогүй тул Pi-ийн Allocat
 
 ## 4. Хязгаарлалт ба файлын бүртгэл
 
-Pi-ийн шинэ SSH холболт хүрээгүй. K3s VM-д зөвшөөрөлтэйгөөр K3s суулгаж, нэг server node Ready болгосны дараа node Allocatable, CPU/RAM, system pod RSS хэмжсэн. Түр HPA probe VM дээр 4 replica хүртэл өссөн. Pi agent, Pi workload-ийн Allocatable/RSS болон OOM үр дүн дутуу хэвээр. Probe pod-уудыг устгах хүсэлт өгсөн боловч VM-ийн SSH хариу өгөхөө больсон тул цэвэрлэгээг баталгаажуулж чадсангүй.
+Pi-ийн RAM, температур, throttle болон Mosquitto RSS-ийг 5 удаа бодитоор хэмжсэн. `k3s-agent` unit байхгүй тул Pi-ийн K3s Allocatable, edge pod RSS, Pi-д pinned HPA/OOM үр дүн хэмжигдээгүй. VM дээрх тусдаа HPA probe 4 replica хүртэл өссөн. Probe pod-уудыг устгах хүсэлт өгсөн боловч VM SSH хариу өгөхөө больсон тул цэвэрлэгээ баталгаажаагүй. VM-д хүчээр restart хийхэд хадгалагдаагүй төлөвт эрсдэлтэй тул зөвшөөрөл шаардлагатай.
 
-Гаралтын файлууд `lab08/out/` дотор: `twin.json`, `state-*.json`, `forecast-*.json`, `genai-*.json`, `guard-decisions.json`, `k3s-environment.txt`. Эх сурвалж: `lab08/README.md`, `lab08/k3s/README.md`, [K3s requirements](https://docs.k3s.io/installation/requirements), [K3s resource profiling](https://docs.k3s.io/reference/resource-profiling), [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), [Qwen 2.5 model tags](https://ollama.com/library/qwen2.5/tags).
+Гаралтын файлууд `lab08/out/` дотор: `twin.json`, `state-*.json`, `forecast-*.json`, `genai-*.json`, `guard-decisions.json`, `k3s-environment.txt`, `k3s-pi-live-20261216.txt`. Эх сурвалж: `lab08/README.md`, `lab08/k3s/README.md`, [K3s requirements](https://docs.k3s.io/installation/requirements), [K3s resource profiling](https://docs.k3s.io/reference/resource-profiling), [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), [Qwen 2.5 model tags](https://ollama.com/library/qwen2.5/tags).

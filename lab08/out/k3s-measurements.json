@@ -1,11 +1,12 @@
 {
-  "presentation_status": "VM HPA probe reached 4 replicas at 1740% CPU of a 50% target. Pi SSH is unreachable; Pi edge RSS and OOM remain unmeasured.",
+  "presentation_status": "Live Pi hardware telemetry and Mosquitto RSS measured. VM HPA probe scaled 1 to 4 at 1740% CPU of a 50% target. Pi K3s agent is not installed, so Pi-pinned edge RSS/OOM remain unmeasured.",
   "pi": {
-    "memory": "SSH free -m measured 954 MiB total, 610 MiB available, swap 2047 MiB total and 0 used",
+    "memory": "Live: 954 MiB RAM; available 601-610 MiB (5 samples); swap 2047/0 MiB; root disk 18 GiB free.",
     "allocatable": "Not measurable without a joined K3s agent; theoretical workload requests 32 + 96*N Mi",
     "edge": "Not deployed; manifest request 96Mi limit 160Mi per replica",
-    "mosquitto": "Docker RSS 6.082 MiB; K3s manifest request 32Mi limit 96Mi",
-    "agent": "k3s-agent inactive"
+    "mosquitto": "Healthy; 5 samples: RSS 5.746-6.391 MiB / 128Mi, CPU 0.05-9.18%, PIDs 226-227.",
+    "temperature": "vcgencmd measured 50.5-51.5 C across five samples; throttled=0x0.",
+    "agent": "k3s-agent unit absent; no Pi K3s pod."
   },
   "vm": {
     "host_measurement": "Ubuntu 26.04.1; 9 vCPU; 3396 MiB RAM, 2897 MiB available before install; 2042 MiB swap, 0 used; root disk 17 GiB free.",
