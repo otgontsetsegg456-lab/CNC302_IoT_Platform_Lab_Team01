@@ -1,0 +1,10 @@
+{
+  "node": "shutis/mhts/line01",
+  "observed_at": "2026-12-15T10:35:33.481683+00:00",
+  "avg_temperature": 21.65,
+  "max_vibration": 0.433,
+  "device_count": 1,
+  "devices_online": 1,
+  "samples": 20,
+  "health": "warning"
+}

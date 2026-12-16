@@ -1,0 +1,57 @@
+{
+  "method": "controlled MQTT messages and actual Influx records",
+  "cases": [
+    {
+      "case": "normal",
+      "observed_s": 4.14,
+      "threshold": 1.5,
+      "node": "shutis/mhts/lab08fixture",
+      "observed_at": "2026-12-15T10:41:21.841404+00:00",
+      "avg_temperature": 23.1,
+      "max_vibration": 0.6,
+      "device_count": 1,
+      "devices_online": 1,
+      "samples": 3,
+      "health": "ok"
+    },
+    {
+      "case": "warning",
+      "observed_s": 4.0,
+      "threshold": 0.2,
+      "node": "shutis/mhts/lab08fixture",
+      "observed_at": "2026-12-15T10:41:25.840203+00:00",
+      "avg_temperature": 23.1,
+      "max_vibration": 0.6,
+      "device_count": 1,
+      "devices_online": 1,
+      "samples": 3,
+      "health": "warning"
+    },
+    {
+      "case": "agent_offline",
+      "observed_s": 3.92,
+      "threshold": 1.5,
+      "node": "shutis/mhts/lab08fixture",
+      "observed_at": "2026-12-15T10:41:28.200874+00:00",
+      "avg_temperature": 23.1,
+      "max_vibration": 0.6,
+      "device_count": 1,
+      "devices_online": 0,
+      "samples": 3,
+      "health": "degraded"
+    },
+    {
+      "case": "bridge_offline",
+      "observed_s": 4.0,
+      "threshold": 1.5,
+      "node": "shutis/mhts/lab08fixture",
+      "observed_at": "2026-12-15T10:41:32.200817+00:00",
+      "avg_temperature": 23.1,
+      "max_vibration": 0.6,
+      "device_count": 1,
+      "devices_online": 0,
+      "samples": 3,
+      "health": "stale"
+    }
+  ]
+}

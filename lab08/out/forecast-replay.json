@@ -1,0 +1,53 @@
+{
+  "mode": "retrospective_holdout",
+  "devices": {
+    "dev0001": {
+      "observed_at": "2026-12-03T07:34:30.610000+00:00",
+      "horizon_s": 1200,
+      "current_c": 21.703,
+      "slope_c_min": 0.12882979485603177,
+      "baseline_c": 23.249382945561948,
+      "baseline_slope_c_min": 0.0773191472780975,
+      "forecast_c": 24.425294088223158,
+      "observed_target_epoch_min": 29938074.510166664,
+      "sample_count": 16,
+      "actual_at": "2026-12-03T07:54:10.189000+00:00",
+      "actual_c": 24.038,
+      "error_c": 0.3872940882231575,
+      "baseline_error_c": 0.7886170544380526,
+      "target_offset_s": -20.4
+    },
+    "dev0002": {
+      "observed_at": "2026-12-03T07:34:30.111000+00:00",
+      "horizon_s": 1200,
+      "current_c": 21.691,
+      "slope_c_min": 0.6194195152460213,
+      "baseline_c": 32.656088946394426,
+      "baseline_slope_c_min": 0.5482544473197213,
+      "forecast_c": 34.153656205610645,
+      "observed_target_epoch_min": 29938074.50185,
+      "sample_count": 16,
+      "actual_at": "2026-12-03T07:54:09.756000+00:00",
+      "actual_c": 23.965,
+      "error_c": 10.188656205610645,
+      "baseline_error_c": 8.691088946394427,
+      "target_offset_s": -20.4
+    },
+    "dev0003": {
+      "observed_at": "2026-12-03T07:34:30.200000+00:00",
+      "horizon_s": 1200,
+      "current_c": 21.793,
+      "slope_c_min": -0.10691957443534207,
+      "baseline_c": 7.11286186215791,
+      "baseline_slope_c_min": -0.7340069068921045,
+      "forecast_c": 19.6510413177309,
+      "observed_target_epoch_min": 29938074.503333334,
+      "sample_count": 16,
+      "actual_at": "2026-12-03T07:54:09.751000+00:00",
+      "actual_c": 24.045,
+      "error_c": 4.393958682269101,
+      "baseline_error_c": 16.93213813784209,
+      "target_offset_s": -20.4
+    }
+  }
+}

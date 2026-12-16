@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Сүүлийн 6 цагт хамгийн их чичиргээтэй 5 төхөөрөмж аль нь вэ?",
+    "model": "qwen2.5:1.5b",
+    "raw_sql": "Хамгийн их чичиргээсэн 5 төхөөрөмжийн ID бол:\n\n```sql\nSELECT device FROM telemetry WHERE time > now() - INTERVAL '6 hours' ORDER BY id DESC LIMIT 5;\n```\n\nЭсвэл\n\n```sql\nSELECT device FROM telemetry WHERE time > now() - INTERVAL '6 hours' ORDER BY id DESC LIMIT 5 OFFSET 0;\n```\n\nБул саныг нь таасагчдын жагсаалтын агуулга, хамгийн их чичиргээсэн төхөөрөмжийн ID болгоор байна.",
+    "sql_generation_s": 18.13,
+    "blocked": "олон илэрхийлэл (;) хориотой"
+  },
+  {
+    "question": "dev0003 төхөөрөмжийн сүүлийн нэг цагийн дундаж температур хэд вэ?",
+    "model": "qwen2.5:1.5b",
+    "raw_sql": "```sql\nSELECT \n    device, \n    AVG(temperature) AS avg_temperature,\n    MIN(temperature) AS min_temperature,\n    MAX(temperature) AS max_temperature\nFROM telemetry\nWHERE site = 'shutis' AND area = 'mhts' AND line = 'lab' AND device = 'dev0003'\nGROUP BY device, time\nORDER BY time DESC\nLIMIT 200;\n```",
+    "sql_generation_s": 4.86,
+    "sql": "SELECT \n    device, \n    AVG(temperature) AS avg_temperature,\n    MIN(temperature) AS min_temperature,\n    MAX(temperature) AS max_temperature\nFROM telemetry\nWHERE site = 'shutis' AND area = 'mhts' AND line = 'lab' AND device = 'dev0003'\nGROUP BY device, time\nORDER BY time DESC\nLIMIT 200",
+    "rows": 0,
+    "query_s": 0.213,
+    "answer": "Бул суроогоон таасилсан:\n\n```json\n[\n    {\n        \"device\": \"dev0003\",\n        \"avg_temperature\": null,\n        \"min_temperature\": null,\n        \"max_temperature\": null\n    }\n]\n```\n\nЭэг нь үйлчилгээнд байхгүй. SQL суроогоон дараалалын таасилсан:\n\n```sql\nSELECT \n    device, \n    AVG(temperature) AS avg_temperature,\n    MIN(temperature) AS min_temperature,\n    MAX(temperature) AS max_temperature\nFROM telemetry\nWHERE site = 'shutis' AND area = 'mhts' AND line = 'lab' AND device = 'dev0003'\nGROUP BY device, time\nORDER BY time DESC\nLIMIT 200\n\n-- SQL суроогоон таасилсан:\nSELECT \n    device, \n    AVG(temperature) AS avg_temperature,\n    MIN(temperature) AS min_temperature,\n    MAX(temperature) AS max_temperature\nFROM telemetry\nWHERE site = 'shutis' AND area = 'mhts' AND line = 'lab' AND device = 'dev0003'\nGROUP BY device, time\nORDER BY time DESC\nLIMIT 200\n\n-- JSON таасилсан:\n[\n    {\n        \"device\": \"dev0003\",\n        \"avg_temperature\": null,\n        \"min_temperature\": null,\n        \"max_temperature\": null\n    }\n]\n```\n\nБул суроогоон дараалалын нь үйлчилгээнд байхгүй. SQL суроогоон таасилсан:\n\n```sql\nSELECT \n    device, \n    AVG(temperature) AS avg_temperature,\n    MIN(",
+    "answer_generation_s": 20.25,
+    "total_s": 25.326
+  },
+  {
+    "question": "lab шугамд сүүлийн 6 цагт нийт хэдэн хэмжилт бүртгэгдсэн бэ?",
+    "model": "qwen2.5:1.5b",
+    "raw_sql": "Дарааллаган SQL-ын тайлбар:\n\n```sql\nSELECT \n    AVG(temperature) AS avg_temperature, \n    MIN(temperature) AS min_temperature, \n    MAX(temperature) AS max_temperature,\n    COUNT(*) AS samples\nFROM telemetry\nWHERE line = 'lab'\nAND time > now() - INTERVAL '6 hours'\nGROUP BY site, area, line, device;\n```\n\nЭэг нь \"lab\" шугамд нийт 6 цагт хэдэн хэмжилтийн агуулга боломжтой. Ал таасан сүүлийн 6 цагт байршил, талбай жана шугам дараа \"lab\" гэсэн болж, хэдэн хэмжилтийн агуулга боломжтой.",
+    "sql_generation_s": 15.41,
+    "blocked": "олон илэрхийлэл (;) хориотой"
+  },
+  {
+    "question": "dev0003 төхөөрөмжийн сүүлийн 30 минутын хамгийн өндөр температур хэд вэ?",
+    "model": "qwen2.5:1.5b",
+    "raw_sql": "```sql\nSELECT \n    AVG(temperature) AS avg_temperature, \n    MIN(temperature) AS min_temperature, \n    MAX(temperature) AS max_temperature,\n    COUNT(*) AS samples\nFROM telemetry\nWHERE device = 'dev0003'\n  AND time > now() - INTERVAL '30 minutes'\nGROUP BY time(15m)\nORDER BY time DESC;\n```",
+    "sql_generation_s": 2.93,
+    "sql": "SELECT \n    AVG(temperature) AS avg_temperature, \n    MIN(temperature) AS min_temperature, \n    MAX(temperature) AS max_temperature,\n    COUNT(*) AS samples\nFROM telemetry\nWHERE device = 'dev0003'\n  AND time > now() - INTERVAL '30 minutes'\nGROUP BY time(15m)\nORDER BY time DESC LIMIT 200",
+    "db_error": "query error: error while planning query: SQL error: ParserError(\"Expected: ), found: m\")",
+    "query_s": 0.113
+  }
+]

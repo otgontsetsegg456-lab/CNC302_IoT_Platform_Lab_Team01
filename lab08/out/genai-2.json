@@ -1,0 +1,12 @@
+{
+  "question": "dev0003 төхөөрөмжийн сүүлийн нэг цагийн дундаж температур хэд вэ?",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "SELECT AVG(temperature) AS value FROM telemetry WHERE device = 'dev0003' AND time > now() - INTERVAL '1 hour' LIMIT 1;",
+  "sql_generation_s": 7.18,
+  "sql": "SELECT AVG(temperature) AS value FROM telemetry WHERE device = 'dev0003' AND time > now() - INTERVAL '1 hour' LIMIT 1",
+  "rows": 1,
+  "query_s": 0.019,
+  "answer": "Өгөгдөл олдсонгүй. Бул SQL санаж, ээлтээс байхгүй.",
+  "answer_generation_s": 5.64,
+  "total_s": 12.843
+}

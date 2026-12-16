@@ -1,0 +1,41 @@
+{
+  "version": "2.0",
+  "created_at": 1797330924937,
+  "uns": {
+    "site": "shutis",
+    "area": "mhts",
+    "line": "line01"
+  },
+  "registry_counts": {
+    "fetched": 1244,
+    "revoked": 2,
+    "selected": 1
+  },
+  "nodes": {
+    "shutis": {
+      "type": "site",
+      "children": [
+        "mhts"
+      ]
+    },
+    "shutis/mhts": {
+      "type": "area",
+      "children": [
+        "line01"
+      ]
+    },
+    "shutis/mhts/line01": {
+      "type": "line",
+      "devices": [
+        "dev0003"
+      ]
+    }
+  },
+  "devices": {
+    "dev0003": {
+      "state": "provisioned",
+      "fw_version": "0.0.0",
+      "label": "cnc302-fleet"
+    }
+  }
+}

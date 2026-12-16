@@ -1,0 +1,13 @@
+Raspberry Pi SSH (read-only)
+hostname, uname -m, free -m, cgroup controllers, K3s-agent, docker stats
+pi-team01
+aarch64
+               total        used        free      shared  buff/cache   available
+Mem:             954         344          69          14         618         610
+Swap:           2047           0        2047
+cpuset cpu io memory pids
+inactive
+cnc302-mosquitto 6.082MiB / 128MiB
+
+Ubuntu WSL kubeconfig contexts
+CURRENT   NAME   CLUSTER   AUTHINFO   NAMESPACE
