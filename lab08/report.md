@@ -11,7 +11,9 @@
 - 20 минутын температурын holdout таамгийг өмнөх бодит өгөгдөлтэй харьцуулав.
 - `guard_sql`-ийн хүлээн авах/татгалзах матриц болон дөрвөн Ollama асуултын хугацаа, SQL-ийн семантикийг үнэлэв.
 - Pi-ийн SSH гаралт: 954 MiB RAM, available 610 MiB, swap 2047 MiB, Docker mosquitto RSS 6.082 MiB.
-- Pi дээр K3s агент идэвхгүй, kubeconfig context хоосон байсан. Иймд K3s deployment/HPA стресс тестийг хийсэн мэтээр тайлагнаагүй.
+- Өмнөх Pi SSH snapshot-д K3s агент идэвхгүй байсан. Энэ удаа Pi-ийн `pi-team01.local` нэр шийдэгдээгүй, тухайн Wi-Fi сүлжээнд SSH/22 порт хариу өгөөгүй тул шинэ Pi хэмжилт авч чадсангүй.
+- Хэрэглэгчийн зөвшөөрлөөр official installer-оор K3s v1.37.3+k3s1 суулгаж, `k3s-server` node-ийг Ready болгов. Бодит Allocatable, `kubectl top`, system pod RAM-ийг хэмжив.
+- Түр CPU HPA probe үүсгэсэн ч `busybox:1.36` таталт ContainerCreating-д саатаж, CPU target unknown байсан тул scale үр дүн хэмжигдээгүй. Түр namespace-ийг цэвэрлэсэн.
 
 ## 2. Үр дүнгийн хүснэгтүүд
 
@@ -94,19 +96,22 @@ Guard-ийн үндсэн матрицын 8 кейсээс 5 нь татгал�
 | K3s mosquitto pod | 32 | 96 | YAML-ийн хүсэлт/хязгаар, K3s дээр ажиллуулаагүй |
 | edge-agent × 1 | 96 | 160 | YAML-ийн хүсэлт/хязгаар, K3s дээр ажиллуулаагүй |
 | Нийт edge pod requests (N=1) | **128** | **256** | Тооцоолсон, K3s RSS хэмжээгүй |
-| K3s agent / Allocatable | — | — | agent inactive, хэмжээгүй |
-| Server VM / system pods | — | — | Идэвхтэй kubeconfig/cluster илрээгүй |
+| Pi K3s agent | — | — | Өмнөх SSH snapshot-д agent inactive; одоогийн Wi-Fi сүлжээнээс SSH хүрээгүй |
+| Server VM node | — | — | Ready; capacity/allocatable 9 CPU, 3477852 Ki (≈3396 MiB) RAM; `kubectl top` 2253m CPU (25%), 1020Mi RAM (30%) |
+| K3s system pods | — | — | CoreDNS 38m/12Mi; local-path 1m/7Mi; metrics-server 105m/19Mi. Startup үеийн хэмжилт. Traefik install job CrashLoopBackOff |
 
 ### Хүснэгт 8.8 — HPA-ийн requests тооцоо
 
 | edge-agent хувь N | Requests нийлбэр Mi (32 + 96N) | K3s төлөв | RSS / Pi available |
 |---:|---:|---|---|
-| 1 | 128 | Ажиллуулаагүй | Хэмжээгүй |
-| 2 | 224 | Ажиллуулаагүй | Хэмжээгүй |
-| 4 | 416 | Ажиллуулаагүй | Хэмжээгүй |
-| 8 | 800 | Ажиллуулаагүй | Хэмжээгүй |
+| 1 | 128 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
+| 2 | 224 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
+| 4 | 416 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
+| 8 | 800 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
 
-Pi-ийн Allocatable болон бодит OOM/Pending босгыг кластер ажиллаагүй тул хэмжээгүй. `nodeSelector` бүх edge pod-ийг Pi дээр хадаж өгдөг учраас VM-ийн сул RAM HPA-д ашиглагдахгүй. Ижил `DEVICE_ID`-тай агентын олон хувь telemetry/status-ыг давхардуулна. Өргөтгөх бол нэмэлт Pi тус бүрт тусдаа төхөөрөмжийн ID, нэг agent-тай байхаар төлөвлөж DaemonSet эсвэл тус тусын workload хэрэглэнэ.
+VM дээрх тусдаа HPA smoke probe-ийн `busybox` image pull саатаж, CPU target `unknown` байсан тул Pi-ийн 1/2/4/8 replica-тай дүйцүүлэх scale үр дүн гараагүй. Түр namespace устгасан.
+
+Pi agent node кластерт холбогдоогүй тул Pi-ийн Allocatable болон бодит OOM/Pending босгыг хэмжээгүй. `nodeSelector` бүх edge pod-ийг Pi дээр хадаж өгдөг учраас VM-ийн сул RAM Pi-ийн HPA-д ашиглагдахгүй. Ижил `DEVICE_ID`-тай агентын олон хувь telemetry/status-ыг давхардуулна.
 
 ## 3. Хяналтын асуултын хариулт
 
@@ -116,11 +121,11 @@ Pi-ийн Allocatable болон бодит OOM/Pending босгыг класт�
 4. SQL guard тестэд 5 оролт хаагдсан. Prompt-injection тусгай туршилт хийгдээгүй тул халдлага барьсан бодит тоо тодорхойгүй. Guard байхгүй бол хорлонтой SQL унших хүрээг тэлэх, өгөгдөл бичих/устгах эрсдэлтэй.
 5. Markdown хашлага арилгах нь LLM-ийн форматтай хариуг parser-т тохируулна. Дараа нь SQL parse, зөвшөөрөгдсөн хүснэгт, read-only шалгалт хийхгүй бол эрсдэлтэй.
 6. N=1 requests 128 Mi, limits 256 Mi. Scheduler requests-ийг харна. Бодит RSS болон cgroup memory limit нь OOM/эвдрэлийг тодорхойлно. K3s RSS энд хэмжигдээгүй.
-7. 8 хувьтай үед requests 800 Mi болно. Ямар хувьд OOMKilled/Pending болсон бодит туршилт алга. Хоёр node-той ч edge workload Pi-д pinned бөгөөд ижил ID давхарддаг тул олон replica хэрэглэх үндэсгүй. Нэмэлт Pi бүрт тусдаа edge node/workload тавина.
+7. 8 хувьтай үед requests 800 Mi болно. Pi дээр OOMKilled/Pending босгыг бодитоор хэмжээгүй. VM дээрх түр HPA probe image pull хийж чадаагүй тул scale батлагдаагүй. Edge workload Pi-д pinned бөгөөд ижил ID давхарддаг тул олон replica хэрэглэх үндэсгүй.
 8. K3s server-ийн минимум 2 CPU, 2 GB RAM. Pi 3B нийт ойролцоогоор 925–954 MiB тул RAM хүрэхгүй. K3s profiling-д Pi 4B server 1588 MiB, x86_64 server+agent 1428 MiB гэж тэмдэглэсэн. `nodeSelector` үгүй бол amd64 VM дээр arm64 дүрс ажиллахгүй, host temperature буруу node-оос уншигдаж, edge хадгалалт буруу node-д байрших эрсдэлтэй.
 
 ## 4. Хязгаарлалт ба файлын бүртгэл
 
-K3s VM/kubeconfig, Pi `k3s-agent` энэ хэмжилтийн орчинд идэвхгүй байсан. HPA scale/OOM болон K3s pod RSS бодит туршилтаар бөглөгдөөгүй. Хүснэгт 8.7–8.8-д YAML тооцоо болон баталгаажаагүй хэмжилтийг ялгасан.
+Pi-ийн шинэ SSH холболт хүрээгүй. K3s VM-д зөвшөөрөлтэйгээр K3s суулгаж, нэг server node Ready болгосны дараа node Allocatable, CPU/RAM, system pod RSS хэмжсэн. Түр HPA smoke probe-ийн image pull саатсан тул scale хэмжээгүй. Pi agent, Pi workload-ийн Allocatable/RSS болон OOM үр дүн дутуу хэвээр. Хүснэгт 8.7–8.8-д хэмжсэн утгыг YAML тооцоо, хэмжиж чадаагүй үзүүлэлтээс тусад нь тэмдэглэв.
 
 Гаралтын файлууд `lab08/out/` дотор: `twin.json`, `state-*.json`, `forecast-*.json`, `genai-*.json`, `guard-decisions.json`, `k3s-environment.txt`. Эх сурвалж: `lab08/README.md`, `lab08/k3s/README.md`, [K3s requirements](https://docs.k3s.io/installation/requirements), [K3s resource profiling](https://docs.k3s.io/reference/resource-profiling), [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), [Qwen 2.5 model tags](https://ollama.com/library/qwen2.5/tags).

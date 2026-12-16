@@ -4,6 +4,8 @@ Windows C: free space: 30.66 GB; D: free space: 192.23 GB at check time.
 WSL distro state: Ubuntu, docker-desktop, and Ubuntu-22.04 were stopped before the test.
 Ubuntu WSL: started successfully. RAM 7940 MiB total, 7287 MiB available. ~/cnc302 exists. Python 3.14.4 is available.
 Docker: Docker Desktop process launch was requested, but Docker engine pipe was unavailable. Docker CLI is not integrated into Ubuntu WSL.
-K3s VM: no running VirtualBox VM was listed.
-Pi: SSH alias pi did not resolve from Windows or Ubuntu WSL during the check.
+K3s VM: VirtualBox VM `cnc302-k3s-server` is now running. Read-only SSH via configured host forward 127.0.0.1:2222 succeeded with the supplied lab login.
+VM live snapshot (2026-12-16 local; guest clock 2026-12-15 13:50 UTC): Ubuntu 26.04.1 LTS, 9 vCPU / 4096 MiB configured RAM; `free -m` reported 3396 MiB total, 499 used, 2493 free, 2897 available; swap 2042 MiB total / 0 used; root filesystem 23 GiB total, 5.4 GiB used, 17 GiB available. Uptime 53 min; load averages 0.13, 0.03, 0.01.
+K3s: `k3s` binary absent; `k3s.service` inactive/not found; `kubectl` absent; therefore cluster nodes, pods, HPA and pod RSS cannot be measured yet. Installing K3s through the official privileged installer was blocked by automatic approval review.
+Pi: SSH name `pi-team01.local` did not resolve. A read-only TCP/22 scan of the current Wi-Fi subnet found no reachable SSH host, so no new Pi live measurement was possible. The earlier saved Pi SSH snapshot is retained as historical evidence.
 Anaconda base and environments remain at C:\ProgramData\anaconda3. conda info --base and environment listing succeeded.
