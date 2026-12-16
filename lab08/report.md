@@ -13,7 +13,7 @@
 - Pi-ийн SSH гаралт: 954 MiB RAM, available 610 MiB, swap 2047 MiB, Docker mosquitto RSS 6.082 MiB.
 - Өмнөх Pi SSH snapshot-д K3s агент идэвхгүй байсан. Энэ удаа Pi-ийн `pi-team01.local` нэр шийдэгдээгүй, тухайн Wi-Fi сүлжээнд SSH/22 порт хариу өгөөгүй тул шинэ Pi хэмжилт авч чадсангүй.
 - Хэрэглэгчийн зөвшөөрлөөр official installer-оор K3s v1.37.3+k3s1 суулгаж, `k3s-server` node-ийг Ready болгов. Бодит Allocatable, `kubectl top`, system pod RAM-ийг хэмжив.
-- Түр CPU HPA probe үүсгэсэн ч `busybox:1.36` таталт ContainerCreating-д саатаж, CPU target unknown байсан тул scale үр дүн хэмжигдээгүй. Түр namespace-ийг цэвэрлэсэн.
+- Түр CPU HPA probe-ийн image таталт дууссаны дараа VM дээр HPA 1-ээс 4 pod хүртэл өсөв. Нэг snapshot-д CPU target 1740%/50% байв. Энэ нь Pi-д pinned edge workload биш, VM дээрх түр probe юм.
 
 ## 2. Үр дүнгийн хүснэгтүүд
 
@@ -109,7 +109,7 @@ Guard-ийн үндсэн матрицын 8 кейсээс 5 нь татгал�
 | 4 | 416 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
 | 8 | 800 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
 
-VM дээрх тусдаа HPA smoke probe-ийн `busybox` image pull саатаж, CPU target `unknown` байсан тул Pi-ийн 1/2/4/8 replica-тай дүйцүүлэх scale үр дүн гараагүй. Түр namespace устгасан.
+VM дээрх тусдаа CPU HPA smoke probe 1-ээс 4 replica хүртэл өсөж, нэг snapshot-д CPU target 1740%/50% болсон. Энэ үр дүн VM-ийн түр probe-д хамаарна, Pi дээрх edge-agent-ийн 1/2/4/8 хэмжилт гэж тооцохгүй. Namespace устгах хүсэлт өгсөн боловч pod-ууд `Terminating` төлөвт үлдсэн. VM-ийн SSH туршилтын дараа хариу өгөхөө больсон тул цэвэрлэгээ бүрэн баталгаажаагүй.
 
 Pi agent node кластерт холбогдоогүй тул Pi-ийн Allocatable болон бодит OOM/Pending босгыг хэмжээгүй. `nodeSelector` бүх edge pod-ийг Pi дээр хадаж өгдөг учраас VM-ийн сул RAM Pi-ийн HPA-д ашиглагдахгүй. Ижил `DEVICE_ID`-тай агентын олон хувь telemetry/status-ыг давхардуулна.
 
@@ -121,11 +121,11 @@ Pi agent node кластерт холбогдоогүй тул Pi-ийн Allocat
 4. SQL guard тестэд 5 оролт хаагдсан. Prompt-injection тусгай туршилт хийгдээгүй тул халдлага барьсан бодит тоо тодорхойгүй. Guard байхгүй бол хорлонтой SQL унших хүрээг тэлэх, өгөгдөл бичих/устгах эрсдэлтэй.
 5. Markdown хашлага арилгах нь LLM-ийн форматтай хариуг parser-т тохируулна. Дараа нь SQL parse, зөвшөөрөгдсөн хүснэгт, read-only шалгалт хийхгүй бол эрсдэлтэй.
 6. N=1 requests 128 Mi, limits 256 Mi. Scheduler requests-ийг харна. Бодит RSS болон cgroup memory limit нь OOM/эвдрэлийг тодорхойлно. K3s RSS энд хэмжигдээгүй.
-7. 8 хувьтай үед requests 800 Mi болно. Pi дээр OOMKilled/Pending босгыг бодитоор хэмжээгүй. VM дээрх түр HPA probe image pull хийж чадаагүй тул scale батлагдаагүй. Edge workload Pi-д pinned бөгөөд ижил ID давхарддаг тул олон replica хэрэглэх үндэсгүй.
+7. 8 хувьтай үед requests 800 Mi болно. Pi дээр OOMKilled/Pending босгыг бодитоор хэмжээгүй. VM-ийн тусдаа HPA probe 4 хүртэл scale хийсэн ч энэ нь Pi-ийн workload биш. Edge workload Pi-д pinned бөгөөд ижил ID давхарддаг тул олон replica хэрэглэх үндэсгүй.
 8. K3s server-ийн минимум 2 CPU, 2 GB RAM. Pi 3B нийт ойролцоогоор 925–954 MiB тул RAM хүрэхгүй. K3s profiling-д Pi 4B server 1588 MiB, x86_64 server+agent 1428 MiB гэж тэмдэглэсэн. `nodeSelector` үгүй бол amd64 VM дээр arm64 дүрс ажиллахгүй, host temperature буруу node-оос уншигдаж, edge хадгалалт буруу node-д байрших эрсдэлтэй.
 
 ## 4. Хязгаарлалт ба файлын бүртгэл
 
-Pi-ийн шинэ SSH холболт хүрээгүй. K3s VM-д зөвшөөрөлтэйгээр K3s суулгаж, нэг server node Ready болгосны дараа node Allocatable, CPU/RAM, system pod RSS хэмжсэн. Түр HPA smoke probe-ийн image pull саатсан тул scale хэмжээгүй. Pi agent, Pi workload-ийн Allocatable/RSS болон OOM үр дүн дутуу хэвээр. Хүснэгт 8.7–8.8-д хэмжсэн утгыг YAML тооцоо, хэмжиж чадаагүй үзүүлэлтээс тусад нь тэмдэглэв.
+Pi-ийн шинэ SSH холболт хүрээгүй. K3s VM-д зөвшөөрөлтэйгөөр K3s суулгаж, нэг server node Ready болгосны дараа node Allocatable, CPU/RAM, system pod RSS хэмжсэн. Түр HPA probe VM дээр 4 replica хүртэл өссөн. Pi agent, Pi workload-ийн Allocatable/RSS болон OOM үр дүн дутуу хэвээр. Probe pod-уудыг устгах хүсэлт өгсөн боловч VM-ийн SSH хариу өгөхөө больсон тул цэвэрлэгээг баталгаажуулж чадсангүй.
 
 Гаралтын файлууд `lab08/out/` дотор: `twin.json`, `state-*.json`, `forecast-*.json`, `genai-*.json`, `guard-decisions.json`, `k3s-environment.txt`. Эх сурвалж: `lab08/README.md`, `lab08/k3s/README.md`, [K3s requirements](https://docs.k3s.io/installation/requirements), [K3s resource profiling](https://docs.k3s.io/reference/resource-profiling), [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), [Qwen 2.5 model tags](https://ollama.com/library/qwen2.5/tags).

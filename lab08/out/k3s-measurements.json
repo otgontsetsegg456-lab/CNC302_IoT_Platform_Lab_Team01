@@ -1,5 +1,5 @@
 {
-  "presentation_status": "VM K3s node Ready with measured system pod RSS. Pi is unreachable; Pi edge workload and HPA scale/OOM remain unmeasured.",
+  "presentation_status": "VM HPA probe reached 4 replicas at 1740% CPU of a 50% target. Pi SSH is unreachable; Pi edge RSS and OOM remain unmeasured.",
   "pi": {
     "memory": "SSH free -m measured 954 MiB total, 610 MiB available, swap 2047 MiB total and 0 used",
     "allocatable": "Not measurable without a joined K3s agent; theoretical workload requests 32 + 96*N Mi",
@@ -11,8 +11,8 @@
     "host_measurement": "Ubuntu 26.04.1; 9 vCPU; 3396 MiB RAM, 2897 MiB available before install; 2042 MiB swap, 0 used; root disk 17 GiB free.",
     "k3s": "Installed from the official installer after user approval. Live kubectl: k3s-server Ready, v1.37.3+k3s1, amd64. Node capacity/allocatable: 9 CPU and 3477852Ki memory (about 3396 MiB).",
     "metrics": "Live kubectl top node snapshot: 2253m CPU (25%), 1020Mi memory (30%). System pod sample: coredns 38m/12Mi, local-path-provisioner 1m/7Mi, metrics-server 105m/19Mi, helm-install-gateway-api-crd 535m/44Mi during startup.",
-    "pods": "K3s node Ready. system RSS: CoreDNS 12Mi, local-path 7Mi, metrics-server 19Mi; temporary HPA probe image pull stalled."
+    "pods": "K3s Ready; system RSS CoreDNS 12Mi, local-path 7Mi, metrics 19Mi. VM HPA probe scaled 1→4 at 1740%/50%; cleanup unverified."
   },
-  "status": "Single-node K3s VM measurements captured. Pi remains unreachable, and the VM CPU HPA probe did not start because the image pull stalled. Pi-pinned edge workload, HPA scale and OOM results remain unmeasured.",
+  "status": "Single-node VM HPA scaled to 4 replicas at 1740%/50% CPU target. Pi remains unreachable. Pi-pinned edge workload and OOM results remain unmeasured; final VM test-pod cleanup is unverified while SSH is unresponsive.",
   "replicas": {}
 }
