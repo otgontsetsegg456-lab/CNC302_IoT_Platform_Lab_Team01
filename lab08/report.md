@@ -109,7 +109,7 @@ Guard-ийн үндсэн матрицын 8 кейсээс 5 нь татгал�
 | 4 | 416 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
 | 8 | 800 | Pi-д K3s allocatable байхгүй | Хэмжээгүй, Pi дээр ажиллуулаагүй |
 
-VM дээрх тусдаа CPU HPA smoke probe 1-ээс 4 replica хүртэл өсөж, нэг snapshot-д CPU target 1740%/50% болсон. Энэ үр дүн VM-ийн түр probe-д хамаарна, Pi дээрх edge-agent-ийн 1/2/4/8 хэмжилт гэж тооцохгүй. Namespace устгах хүсэлт өгсөн боловч pod-ууд `Terminating` төлөвт үлдсэн. VM-ийн SSH туршилтын дараа хариу өгөхөө больсон тул цэвэрлэгээ бүрэн баталгаажаагүй.
+VM дээрх тусдаа CPU HPA smoke probe 1-ээс 4 replica хүртэл өсөж, нэг snapshot-д CPU target 1740%/50% болсон. Энэ үр дүн VM-ийн түр probe-д хамаарна, Pi дээрх edge-agent-ийн 1/2/4/8 хэмжилт гэж тооцохгүй. VM-ийг ACPI-аар graceful shutdown хийж дахин асаасны дараа K3s `active`, node `Ready` болсон. `kubectl get hpa -A`-д нөөц олдоогүй, `cpu-probe` pod/container үлдээгүй нь шалгагдсан.
 
 Pi agent node кластерт холбогдоогүй тул Pi-ийн Allocatable болон бодит OOM/Pending босгыг хэмжээгүй. `nodeSelector` бүх edge pod-ийг Pi дээр хадаж өгдөг учраас VM-ийн сул RAM Pi-ийн HPA-д ашиглагдахгүй. Ижил `DEVICE_ID`-тай агентын олон хувь telemetry/status-ыг давхардуулна.
 
@@ -126,6 +126,6 @@ Pi agent node кластерт холбогдоогүй тул Pi-ийн Allocat
 
 ## 4. Хязгаарлалт ба файлын бүртгэл
 
-Pi-ийн RAM, температур, throttle болон Mosquitto RSS-ийг 5 удаа бодитоор хэмжсэн. `k3s-agent` unit байхгүй тул Pi-ийн K3s Allocatable, edge pod RSS, Pi-д pinned HPA/OOM үр дүн хэмжигдээгүй. VM дээрх тусдаа HPA probe 4 replica хүртэл өссөн. Probe pod-уудыг устгах хүсэлт өгсөн боловч VM SSH хариу өгөхөө больсон тул цэвэрлэгээ баталгаажаагүй. VM-д хүчээр restart хийхэд хадгалагдаагүй төлөвт эрсдэлтэй тул зөвшөөрөл шаардлагатай.
+Pi-ийн RAM, температур, throttle болон Mosquitto RSS-ийг 5 удаа бодитоор хэмжсэн. `k3s-agent` unit байхгүй тул Pi-ийн K3s Allocatable, edge pod RSS, Pi-д pinned HPA/OOM үр дүн хэмжигдээгүй. VM дээрх тусдаа HPA probe 4 replica хүртэл өссөн. VM SSH түр тасалдсаны дараа VM-ийг ACPI-аар graceful shutdown хийж дахин асаасан. Дараа нь K3s active, node Ready, HPA resource болон cpu-probe pod/container байхгүйг шалгаж цэвэрлэгээг баталгаажуулсан.
 
 Гаралтын файлууд `lab08/out/` дотор: `twin.json`, `state-*.json`, `forecast-*.json`, `genai-*.json`, `guard-decisions.json`, `k3s-environment.txt`, `k3s-pi-live-20261216.txt`. Эх сурвалж: `lab08/README.md`, `lab08/k3s/README.md`, [K3s requirements](https://docs.k3s.io/installation/requirements), [K3s resource profiling](https://docs.k3s.io/reference/resource-profiling), [Kubernetes HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/), [Qwen 2.5 model tags](https://ollama.com/library/qwen2.5/tags).
