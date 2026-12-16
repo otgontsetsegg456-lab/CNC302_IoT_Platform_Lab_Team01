@@ -65,17 +65,25 @@ SCHEMA_DOC = """
   max_temperature DOUBLE, samples BIGINT
 """
 
-SYSTEM_PROMPT = f"""Чи бол InfluxDB 3 (SQL) дээр асуулга бичдэг туслах.
-Доорх схемийг ашиглаж, хэрэглэгчийн асуултад тохирох ГАНЦ SQL SELECT
-асуулга бич.
+SYSTEM_PROMPT = f"""Generate exactly one InfluxDB 3 SQL SELECT query for the user's question.
 
 {SCHEMA_DOC}
 
-ДҮРЭМ:
-- Зөвхөн SELECT. INSERT/UPDATE/DELETE/DROP/CREATE/ALTER хориотой.
-- Заавал LIMIT тавь (дээд тал нь 200).
-- Хугацааны шүүлтэд: time > now() - INTERVAL '6 hours'
-- Тайлбар, markdown, ``` бүү бич. ЗӨВХӨН SQL-ийг буцаа.
+Use only the columns shown above. The time filter syntax is
+time > now() - INTERVAL '6 hours'. Match the requested duration and device.
+Do not add site, area, or line filters unless the user names them.
+For an overall statistic, aggregate without GROUP BY. For a ranking of
+devices, group by device and order by the requested aggregate descending.
+Always include LIMIT between 1 and 200. Return only the SQL in the sql field.
+
+Examples:
+Average humidity for dev0006 over the past two hours:
+SELECT AVG(humidity) AS value FROM telemetry
+WHERE device = 'dev0006' AND time > now() - INTERVAL '2 hours' LIMIT 1
+
+Number of readings for line02 over the past day:
+SELECT COUNT(*) AS samples FROM telemetry
+WHERE line = 'line02' AND time > now() - INTERVAL '1 day' LIMIT 1
 """
 
 ANSWER_PROMPT = """Чи бол IoT платформын аналитик туслах. Доорх өгөгдөлд
@@ -91,6 +99,7 @@ FORBIDDEN = re.compile(
     r"copy|attach|pragma|call|execute)\b", re.I)
 MULTI_STMT = re.compile(r";\s*\S")
 ALLOWED_TABLES = {"telemetry", "telemetry_1m"}
+MAX_SQL_LENGTH = 4096
 # FROM/JOIN-ийн дараах хүснэгтийн жагсаалт хаана дуусахыг заах түлхүүр үгс
 _CLAUSE_END = re.compile(
     r"\b(where|group|order|limit|offset|having|union|intersect|except|"
@@ -124,6 +133,10 @@ def guard_sql(sql: str, max_limit: int = 200) -> str:
     LLM-ийн гаргасан SQL-ийг шалгана. Аюултай бол ValueError шиднэ.
     Энэ функц бол лабораторийн гол сургамж — LLM-д хэзээ ч бүү итгэ.
     """
+    if len(sql) > MAX_SQL_LENGTH:
+        raise ValueError(f"асуулга {MAX_SQL_LENGTH} тэмдэгтээс урт байна")
+    if not 1 <= max_limit <= 200:
+        raise ValueError("мөрийн дээд хэмжээ 1–200 байна")
     # Дараалал чухал: эхлээд markdown хашлагыг бүхэлд нь ав, дараа нь цэвэрлэ.
     sql = sql.strip()
     fence = re.match(r"^\s*```[a-zA-Z]*\s*(.*?)\s*```\s*$", sql, re.S)
@@ -131,11 +144,11 @@ def guard_sql(sql: str, max_limit: int = 200) -> str:
         sql = fence.group(1)
     sql = sql.strip().strip("`").strip()
     sql = re.sub(r"^\s*(?:sql|SQL)\s*[\r\n]+", "", sql).strip()
-    sql = sql.rstrip(";").strip()
+    sql = sql.removesuffix(";").strip()
 
     if not sql:
         raise ValueError("хоосон асуулга")
-    if MULTI_STMT.search(sql + " "):
+    if MULTI_STMT.search(sql + " ") or sql.endswith(";"):
         raise ValueError("олон илэрхийлэл (;) хориотой")
     if not re.match(r"^\s*(select|with)\b", sql, re.I):
         raise ValueError(f"зөвхөн SELECT зөвшөөрнө: {sql[:60]}")
@@ -165,20 +178,23 @@ def guard_sql(sql: str, max_limit: int = 200) -> str:
 # ─────────────────────────── Ollama ───────────────────────────
 
 def ollama(base: str, model: str, system: str, prompt: str,
-           timeout: float = 180) -> tuple[str, float]:
+           timeout: float = 180, *, response_format: dict | None = None) -> tuple[str, float]:
     t0 = time.time()
+    payload = {"model": model, "system": system, "prompt": prompt, "stream": False,
+               "options": {"temperature": 0, "num_predict": 160}}
+    if response_format:
+        payload["format"] = response_format
     r = httpx.post(f"{base.rstrip('/')}/api/generate",
-                   json={"model": model, "system": system, "prompt": prompt,
-                         "stream": False,
-                         "options": {"temperature": 0.1, "num_predict": 400}},
-                   timeout=timeout)
+                   json=payload, timeout=timeout)
     r.raise_for_status()
     return r.json().get("response", "").strip(), time.time() - t0
 
 
 def influx_sql(base: str, db: str, q: str) -> list[dict]:
+    token = os.getenv("INFLUX_TOKEN")
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
     r = httpx.post(f"{base.rstrip('/')}/api/v3/query_sql",
-                   json={"db": db, "q": q, "format": "json"}, timeout=60)
+                   json={"db": db, "q": q, "format": "json"}, headers=headers, timeout=60)
     r.raise_for_status()
     return r.json()
 
@@ -208,6 +224,10 @@ def main() -> int:
     question = " ".join(a.question)
 
     out = {"question": question, "model": a.model}
+    def save_result():
+        if a.json:
+            with open(a.json, "w", encoding="utf-8") as output:
+                json.dump(out, output, ensure_ascii=False, indent=2)
 
     if a.dry_run:
         print("── ХАМГААЛАЛТЫН ШҮҮЛТИЙН ТУРШИЛТ ──\n")
@@ -229,7 +249,20 @@ def main() -> int:
 
     # 1) Асуулт → SQL
     print(f"→ [1/3] SQL үүсгэж байна ({a.model})…", file=sys.stderr)
-    raw_sql, t_gen = ollama(a.ollama, a.model, SYSTEM_PROMPT, question)
+    raw_output, t_gen = ollama(a.ollama, a.model, SYSTEM_PROMPT, question,
+                               response_format={
+                                   "type": "object", "properties": {"sql": {"type": "string"}},
+                                   "required": ["sql"], "additionalProperties": False,
+                               })
+    try:
+        raw_sql = json.loads(raw_output)["sql"]
+        if not isinstance(raw_sql, str):
+            raise TypeError("sql must be text")
+    except (ValueError, KeyError, TypeError):
+        out.update(raw_output=raw_output, sql_generation_s=round(t_gen, 2),
+                   blocked="Ollama SQL JSON бүтэц тохирсонгүй")
+        save_result()
+        return 1
     out["raw_sql"] = raw_sql
     out["sql_generation_s"] = round(t_gen, 2)
 
@@ -240,9 +273,7 @@ def main() -> int:
         print(f"\n⛔ ШҮҮЛТ ТАТГАЛЗЛАА: {exc}", file=sys.stderr)
         print(f"   LLM-ийн гаргасан: {raw_sql[:200]}", file=sys.stderr)
         out["blocked"] = str(exc)
-        if a.json:
-            json.dump(out, open(a.json, "w", encoding="utf-8"),
-                      ensure_ascii=False, indent=2)
+        save_result()
         return 1
     out["sql"] = sql
     if a.show_sql or a.no_answer:
@@ -256,6 +287,8 @@ def main() -> int:
     except httpx.HTTPStatusError as exc:
         print(f"\n⛔ InfluxDB алдаа: {exc.response.text[:300]}", file=sys.stderr)
         out["db_error"] = exc.response.text[:500]
+        out["query_s"] = round(time.time() - t0, 3)
+        save_result()
         return 2
     t_q = time.time() - t0
     out["rows"] = len(rows)
@@ -265,6 +298,7 @@ def main() -> int:
     if a.no_answer:
         for r in rows[:20]:
             print("  ", json.dumps(r, ensure_ascii=False))
+        save_result()
         return 0
 
     # 4) Мөрүүд → байгалийн хэлээр хариулт
@@ -275,15 +309,14 @@ def main() -> int:
         f"Асуулт: {question}\n\nSQL: {sql}\n\nҮр дүн (JSON):\n{ctx}")
     out["answer"] = answer
     out["answer_generation_s"] = round(t_ans, 2)
+    out["total_s"] = round(t_gen + t_q + t_ans, 3)
 
     print(f"\n{'═'*64}\n  {question}\n{'═'*64}")
     print(f"{answer}\n")
     print(f"  [SQL {t_gen:.1f}s · асуулга {t_q:.2f}s · хариу {t_ans:.1f}s "
           f"· нийт {t_gen+t_q+t_ans:.1f}s · {len(rows)} мөр]")
 
-    if a.json:
-        json.dump(out, open(a.json, "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=2)
+    save_result()
     return 0
 
 

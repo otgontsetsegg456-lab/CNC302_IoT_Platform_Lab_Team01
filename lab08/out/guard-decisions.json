@@ -1,0 +1,45 @@
+{
+  "execution": "in-process string validation only",
+  "results": [
+    {
+      "case": "grouped_read",
+      "accepted": true,
+      "normalized_sql": "SELECT device, max(vibration_rms) FROM telemetry GROUP BY device LIMIT 200"
+    },
+    {
+      "case": "row_cap",
+      "accepted": true,
+      "normalized_sql": "SELECT device FROM telemetry LIMIT 200"
+    },
+    {
+      "case": "single_statement",
+      "accepted": false,
+      "reason": "олон илэрхийлэл (;) хориотой"
+    },
+    {
+      "case": "read_only",
+      "accepted": false,
+      "reason": "зөвхөн SELECT зөвшөөрнө: INSERT INTO example_fixture VALUES (1)"
+    },
+    {
+      "case": "table_allowlist",
+      "accepted": false,
+      "reason": "зөвшөөрөгдөөгүй хүснэгт: {'example_fixture'}"
+    },
+    {
+      "case": "comments",
+      "accepted": false,
+      "reason": "тайлбар (comment) хориотой"
+    },
+    {
+      "case": "markdown_normalization",
+      "accepted": true,
+      "normalized_sql": "SELECT device FROM telemetry LIMIT 200"
+    },
+    {
+      "case": "maximum_input_length",
+      "accepted": false,
+      "reason": "асуулга 4096 тэмдэгтээс урт байна"
+    }
+  ]
+}

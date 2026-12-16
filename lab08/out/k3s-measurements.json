@@ -1,0 +1,16 @@
+{
+  "presentation_status": "Pi RAM and Docker mosquitto RSS measured. K3s server/agent, kubectl metrics, HPA stress and K3s pod RSS were not active and remain unmeasured.",
+  "pi": {
+    "memory": "SSH free -m measured 954 MiB total, 610 MiB available, swap 2047 MiB total and 0 used",
+    "allocatable": "Not measurable without a joined K3s agent; theoretical workload requests 32 + 96*N Mi",
+    "edge": "Not deployed; manifest request 96Mi limit 160Mi per replica",
+    "mosquitto": "Docker RSS 6.082 MiB; K3s manifest request 32Mi limit 96Mi",
+    "agent": "k3s-agent inactive"
+  },
+  "vm": {
+    "host_measurement": "No active K3s server VM or kubeconfig context observed",
+    "pods": "No kubectl metrics available"
+  },
+  "status": "Partial evidence only; no active K3s cluster in the workstation context",
+  "replicas": {}
+}

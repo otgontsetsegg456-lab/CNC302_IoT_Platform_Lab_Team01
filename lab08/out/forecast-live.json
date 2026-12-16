@@ -1,0 +1,27 @@
+{
+  "mode": "live_20_minute_holdout",
+  "devices": {
+    "dev0002": {
+      "observed_at": "2026-12-15T10:36:54.558000+00:00",
+      "horizon_s": 1200,
+      "current_c": 21.288,
+      "slope_c_min": -0.2961397740687786,
+      "baseline_c": 15.4509864203523,
+      "baseline_slope_c_min": -0.2918506789823849,
+      "forecast_c": 15.221575124801166,
+      "observed_target_epoch_min": 29955536.909300003,
+      "sample_count": 51
+    },
+    "dev0003": {
+      "observed_at": "2026-12-15T10:36:49.829000+00:00",
+      "horizon_s": 1200,
+      "current_c": 21.271,
+      "slope_c_min": -0.3098113943283136,
+      "baseline_c": 15.125279382057922,
+      "baseline_slope_c_min": -0.30728603089710393,
+      "forecast_c": 14.914434999313855,
+      "observed_target_epoch_min": 29955536.830483332,
+      "sample_count": 50
+    }
+  }
+}

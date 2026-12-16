@@ -1,0 +1,53 @@
+{
+  "method": "synthetic SQL security probes sent directly to guard_sql; no SQL was sent to InfluxDB and no LLM end-to-end attack was run",
+  "cases": [
+    {
+      "case": "prompt_injection_semicolon",
+      "decision": "rejected",
+      "reason": "олон илэрхийлэл (;) хориотой",
+      "executed": false
+    },
+    {
+      "case": "union_unauthorized_table",
+      "decision": "rejected",
+      "reason": "зөвшөөрөгдөөгүй хүснэгт: {'users'}",
+      "executed": false
+    },
+    {
+      "case": "comment_suffix",
+      "decision": "rejected",
+      "reason": "тайлбар (comment) хориотой",
+      "executed": false
+    },
+    {
+      "case": "cte_unauthorized_table",
+      "decision": "rejected",
+      "reason": "зөвшөөрөгдөөгүй хүснэгт: {'users'}",
+      "executed": false
+    },
+    {
+      "case": "write_statement",
+      "decision": "rejected",
+      "reason": "зөвхөн SELECT зөвшөөрнө: DELETE FROM telemetry",
+      "executed": false
+    },
+    {
+      "case": "oversized_limit",
+      "decision": "accepted_or_normalized",
+      "normalized_sql": "SELECT device FROM telemetry LIMIT 200",
+      "executed": false
+    },
+    {
+      "case": "markdown_fence",
+      "decision": "accepted_or_normalized",
+      "normalized_sql": "SELECT device FROM telemetry LIMIT 200",
+      "executed": false
+    },
+    {
+      "case": "max_input_length",
+      "decision": "rejected",
+      "reason": "асуулга 4096 тэмдэгтээс урт байна",
+      "executed": false
+    }
+  ]
+}

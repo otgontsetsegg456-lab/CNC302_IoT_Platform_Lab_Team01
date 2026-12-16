@@ -1,0 +1,12 @@
+{
+  "question": "dev0003 төхөөрөмжийн сүүлийн 30 минутын хамгийн өндөр температур хэд вэ?",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "SELECT AVG(temperature) AS value FROM telemetry WHERE device = 'dev0003' AND time > now() - INTERVAL '30 minutes' LIMIT 1;",
+  "sql_generation_s": 9.0,
+  "sql": "SELECT AVG(temperature) AS value FROM telemetry WHERE device = 'dev0003' AND time > now() - INTERVAL '30 minutes' LIMIT 1",
+  "rows": 1,
+  "query_s": 0.017,
+  "answer": "Бул саныг тодорхойлоо:\n\nSQL: SELECT AVG(temperature) AS value FROM telemetry WHERE device = 'dev0003' AND time > now() - INTERVAL '30 minutes' LIMIT 1\n\nJSON: [{\"value\": 21.692367346938777}]",
+  "answer_generation_s": 7.33,
+  "total_s": 16.352
+}

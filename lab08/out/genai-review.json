@@ -1,0 +1,26 @@
+{
+  "verdicts": {
+    "1": {
+      "reason": "Asked for top vibration devices but generated AVG vibration, COUNT(device), and malformed/truncated answer.",
+      "sql": "No",
+      "answer": "No"
+    },
+    "3": {
+      "reason": "Asked for sample count, generated average temperature query and reported no data.",
+      "sql": "No",
+      "answer": "No"
+    },
+    "2": {
+      "reason": "Generated requested device average but no matching data was returned and schema/time filter was not established.",
+      "sql": "Partial",
+      "answer": "No"
+    },
+    "4": {
+      "reason": "Asked maximum temperature but generated AVG(temperature).",
+      "sql": "No",
+      "answer": "No"
+    }
+  },
+  "summary": "Four saved Ollama runs were evaluated against the natural-language request. SQL safety does not guarantee query correctness.",
+  "method": "manual semantic review of saved Ollama outputs"
+}

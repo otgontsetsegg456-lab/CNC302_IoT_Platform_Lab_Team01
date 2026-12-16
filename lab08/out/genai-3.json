@@ -1,0 +1,12 @@
+{
+  "question": "lab шугамд сүүлийн 6 цагт нийт хэдэн хэмжилт бүртгэгдсэн бэ?",
+  "model": "qwen2.5:1.5b",
+  "raw_sql": "SELECT AVG(temperature) AS average_temperature, COUNT(*) AS samples FROM telemetry WHERE line = 'lab' AND time > now() - INTERVAL '6 hours' LIMIT 200;",
+  "sql_generation_s": 8.68,
+  "sql": "SELECT AVG(temperature) AS average_temperature, COUNT(*) AS samples FROM telemetry WHERE line = 'lab' AND time > now() - INTERVAL '6 hours' LIMIT 200",
+  "rows": 1,
+  "query_s": 0.022,
+  "answer": "Өгөгдөл олдсонгүй. SQL саналын таасир болоого жана JSON-т хийхээр байгаагаар эсвэл нь \"SELECT\" дараалалтай өгүүлбари боломжтой. Бул саналдаардын аркылуу таасир болоого жана \"SELECT\" дараалалтай өгүүлбари болгондог.\n\nSQL саналын таасир болоого:\n\n```sql\nSELECT AVG(temperature) AS average_temperature, COUNT(*) AS samples FROM telemetry WHERE line = 'lab' AND time > now",
+  "answer_generation_s": 8.93,
+  "total_s": 17.633
+}
